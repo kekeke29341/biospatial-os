@@ -20,6 +20,20 @@
 7. **無人実験（`biospatial_os/autolab/`）**
    プロトコルに容量・時間窓・器具ルールを与え、実行前に模擬機器の複製上で最後まで通すプリフライトを行います。実行中は一時エラーだけを有界回数リトライし、それ以外はチェックポイントを書いて止まります。機器は `Device` のコマンド・状態・エラー契約（`transient` の有無）で抽象化してあり、シミュレーション実装を実ドライバに差し替える構造です。
 
+## トピック通信と複数センサー同期
+
+アプリケーション層は直接呼び出しに加えて、インプロセスの Pub/Sub バス（`biospatial_os/bus/`）とストリーム同期（`biospatial_os/streams/`）で接続できます。どちらも ROS 2 の API と概念に対応させてあり、トランスポートを `rclpy` / DDS に差し替えるときの境界になります。
+
+- `MessageBus` はトピックごとの Publisher / Subscription、連番、整数ナノ秒のタイムスタンプ、`QoSProfile(reliability, durability, history)` を持ちます。`transient_local` の購読者は後から参加しても保持された直近メッセージを受け取れます。エグゼキュータは `spin_once` / `spin_until_idle` の単一スレッドで決定的に動きます
+- `PosePublisher` は `/perception/labware_poses` に `LabwarePose` を発行し、`TFTreeSubscriber` が `TFTree` を更新します。知覚 → 動作計画の受け渡しをトピック経由にした形です
+- `ApproximateTimeSynchronizer` は非同期な複数ストリーム（カメラ・関節状態・IMU など）から、時刻の広がりが `slop_ns` 以内のタプルを出します。`LatestCache` は制御ループ向けに、全ストリームが揃って鮮度内の最新スナップショットを返します
+- `StreamRecorder` / `BusRecorder` は JSONL に収録し、`replay_recording` で同じタイムスタンプのまま再生できます
+- 設計と計測結果は [pubsub-bus.md](pubsub-bus.md)、[multi-sensor-sync.md](multi-sensor-sync.md) にあります
+
+## 模倣学習の参照実装
+
+`biospatial_os/learning/behavior_cloning.py` に、閉じた形のリッジ回帰 `LinearClone` と 2 隠れ層 tanh の `MLPClone`（NumPy、Adam、L2、パラメータの JSON 保存）があります。`experiments/bench_behavior_cloning.py` は 2 リンクアームの到達タスクで専門家のデモンストレーションを集め、1 ステップの行動誤差と閉ループ成功率を比較します（結果は [benchmarks/behavior-cloning.md](benchmarks/behavior-cloning.md)）。
+
 ## バックエンドの差し替え
 
 シミュレータ固有の型が知覚や計画へ漏れないよう、契約を `interfaces/` と小さなプロトコルに寄せています。

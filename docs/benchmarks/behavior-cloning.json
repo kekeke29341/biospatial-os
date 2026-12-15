@@ -1,0 +1,19 @@
+{
+  "demonstrations": 1033,
+  "expert_closed_loop_success": 1.0,
+  "linear": {
+    "action_mse": 0.014134,
+    "action_rmse": 0.11889,
+    "closed_loop_success": 0.185,
+    "closed_loop_mean_steps": 34.3,
+    "train_seconds": 0.0
+  },
+  "mlp": {
+    "action_mse": 0.001877,
+    "action_rmse": 0.04332,
+    "closed_loop_success": 0.945,
+    "closed_loop_mean_steps": 7.4,
+    "train_seconds": 0.31
+  },
+  "collection_seconds": 0.02
+}

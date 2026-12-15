@@ -15,7 +15,9 @@
 - **3 つのシミュレーションバックエンド**: PyBullet（標準・学習用）、MuJoCo（ピペット・遠心機・プレス治具の物理ツイン）、Isaac Sim（任意。Lula-IK とカメラ注釈）
 - **モバイルマニピュレーション**: 18 m × 14 m の実験室を占有格子 → A* → ドッキング → ホロノミックな pure pursuit で移動し、搭載カメラで対象を探して搬送する
 - **継続学習のループ**: 監査ログ JSONL をエピソードに変換 → 失敗タグ付け → レジストリ → 表形式ポリシーの学習 → ゲートで評価・昇格。Gymnasium アダプタと模倣学習（教師は既存の IK コントローラ、生徒は画像・関節角・手先位置・指示のみを見る）もある
-- **監査と再現性**: すべてのイベントを SHA-256 のハッシュチェーンで追記専用ログに残し、途中改ざんを検出する。テストと CI で回帰を防ぐ
+- **Pub/Sub バスと複数センサー同期**: ROS 2 の QoS を模したインプロセスの Publisher/Subscriber バス（`biospatial_os/bus/`、`reliable` / `best_effort`、`transient_local`、履歴保持）、姿勢メッセージから `TFTree` を更新するブリッジ、JSONL の収録・再生。`biospatial_os/streams/` に非同期な複数センサーを時刻ウィンドウでまとめる `ApproximateTimeSynchronizer` と制御ループ向けの `LatestCache`
+- **模倣学習と比較実験**: 線形と MLP の Behavior Cloning を同じ専門家デモで学習し、閉ループ成功率で比較（2 リンク到達タスクで線形 18.5% → MLP 94.5%）
+- **監査と再現性**: すべてのイベントを SHA-256 のハッシュチェーンで追記専用ログに残し、途中改ざんを検出する。テストで回帰を防ぐ
 
 ## 検証結果（シミュレーション）
 
@@ -91,6 +93,8 @@ MuJoCo を使う実験は `requirements.txt` のコメントにあるとおり�
 | パス | 役割 |
 |---|---|
 | `biospatial_os/interfaces/` | バックエンド非依存の契約。`Frame`（RGB-D キャプチャ）、`LabwarePose` などのメッセージ、`TFTree`（`/tf` 相当の in-process ストア） |
+| `biospatial_os/bus/` | インプロセスの Pub/Sub バス（QoS、エグゼキュータ）、`PosePublisher` / `TFTreeSubscriber`、JSONL 記録・再生 |
+| `biospatial_os/streams/` | 複数ストリームの `ApproximateTimeSynchronizer`、`LatestCache`、ストリームの JSONL 収録・再生 |
 | `biospatial_os/perception/` | 検出インターフェース、深度補完、点群処理、外れ値除去、PCA＋ICP による 6DoF 姿勢推定、ChArUco による評価用 GT |
 | `biospatial_os/motion/` | PyBullet IK の把持・配置プリミティブ、Isaac 用 Lula-IK プランナ、サンプリング衝突プランナ |
 | `biospatial_os/nav/` | 占有格子、A*、ドッキング候補、pure pursuit 制御、歩行者回避、モバイル作業セル |
@@ -98,14 +102,14 @@ MuJoCo を使う実験は `requirements.txt` のコメントにあるとおり�
 | `biospatial_os/recovery/` | 把持・配置の検証とリトライ、複数観測の姿勢融合 |
 | `biospatial_os/compliance/` | ハッシュチェーン監査ログ（鍵付き HMAC にも対応） |
 | `biospatial_os/autolab/` | プロトコル実行、事前検証（プリフライト）、スケジュール、チェックポイント、再開、QC。機器はコマンド・状態・一時エラーの契約で抽象化し、実ドライバを差し替えられる |
-| `biospatial_os/learning/` | 学習用環境、Gymnasium アダプタ、模倣学習、レジストリ、ゲート付き学習サイクル、監査ログからの再学習 |
+| `biospatial_os/learning/` | 学習用環境、Gymnasium アダプタ、模倣学習、`behavior_cloning.py`（線形 / MLP の BC）、レジストリ、ゲート付き学習サイクル、監査ログからの再学習 |
 | `biospatial_os/sim/` | PyBullet の実験室、アーム、カメラ（真上・ハンドアイ）、ラボ器具、モバイルベース |
 | `biospatial_os/sim_mujoco/` | MuJoCo の器具ツイン（電動ピペット、遠心機ローター、プレス治具）と参照実験室 |
 | `biospatial_os/sim_isaac/` | Isaac Sim バックエンド（世界・カメラ・GL と一致する行列） |
 | `biospatial_os/labrules/`, `mfg/`, `labbench/` | ローター釣り合い・ピペット操作・公差・配置の判定ルール |
 | `datasets/biospatial-labware/` | 12 種のラボ器具、410 件の器具レコード、4 シーンのパラメトリックなカタログとスキーマ |
 | `datasets/p0_capture/` | 合成 RGB-D とマスクのサンプル 24 組 |
-| `docs/` | 設計・移植・検証の技術文書（[docs/README.md](docs/README.md)） |
+| `docs/` | 設計・移植・検証の技術文書とベンチマーク（[docs/README.md](docs/README.md)、[docs/benchmarks/](docs/benchmarks/)） |
 | `experiments/` | ベンチと検証スクリプト |
 | `tests/` | 200 件超のユニット・統合テスト |
 
@@ -118,6 +122,18 @@ MuJoCo を使う実験は `requirements.txt` のコメントにあるとおり�
 - `TFTree.publish / lookup` は `/tf` のブロードキャストと参照に対応し、`perception/pipeline.py` が推定結果を発行、動作計画側がラベルで引きます
 
 現時点では in-process の辞書実装で、時刻同期や DDS は入っていません。ROS 2 のトピック・QoS・メッセージ定義・時刻同期の方針は [docs/ros2-interface.md](docs/ros2-interface.md) に設計契約としてまとめています。
+
+## 研究ノート・ベンチマーク
+
+実装した機能については、設計と計測結果を `docs/` にまとめています。すべてコマンドで再現できます。
+
+| ドキュメント | 内容 | 再現コマンド | 主な結果 |
+|---|---|---|---|
+| [docs/pubsub-bus.md](docs/pubsub-bus.md) | QoS 付き Pub/Sub バス、TF ブリッジ、収録・再生 | `python experiments/bench_bus.py` | 20,000 件を 2 購読者へ 32 ms で配信（約 124 万配信/秒） |
+| [docs/multi-sensor-sync.md](docs/multi-sensor-sync.md) | 非同期ストリームの時刻同期と収録・再生 | `python experiments/bench_stream_sync.py` | 3 × 30 Hz で平均スパン 0.50 ms、出力 579 組、再生一致 |
+| [docs/benchmarks/pose-synthetic.md](docs/benchmarks/pose-synthetic.md) | 合成点群での 6DoF 姿勢推定（PCA vs モデル ICP） | `python experiments/bench_pose_synthetic.py` | 遮蔽なしで Z バイアス 10.7 mm → 0.16 mm、成功率 0.87。遮蔽ありは 0.27 |
+| [docs/benchmarks/behavior-cloning.md](docs/benchmarks/behavior-cloning.md) | 模倣学習（線形 vs MLP） | `python experiments/bench_behavior_cloning.py` | 閉ループ成功率 18.5% → 94.5%、学習 0.31 秒 |
+| [docs/ros2-interface.md](docs/ros2-interface.md) | ROS 2 への移植設計（トピック・メッセージ・TF・時刻同期） | — | 設計契約。ROS 2 ランタイムは未実装 |
 
 ## テスト
 
@@ -136,8 +152,8 @@ bash scripts/ci.sh
 ## 制限事項
 
 - シミュレーション専用です。実機のロボットアーム・カメラ・USB デバイスのドライバは含みません
-- ROS 2 のノードは未実装です（インターフェース契約と移植方針のみ）
-- 複数カメラ・複数デバイス間の時刻同期は未実装です（1 台のシミュレーションカメラから RGB・深度・マスクを同時に取得する前提）
+- ROS 2 の実行ノード（`rclpy` / DDS）は未実装です。トピック配信の QoS と複数ストリームの時刻同期は `biospatial_os/bus/` と `biospatial_os/streams/` にインプロセス実装があり、テストで検証しています
+- シミュレーションの知覚は 1 台のカメラから RGB・深度・マスクを同時に取得する前提です。複数デバイスの同期・収録は `streams/` の合成ストリームで検証しており、実カメラやハードウェアトリガでの検証は未実施です
 - `autolab` の機器ドライバはシミュレーション実装のみです
 - 学習は小さい表形式ポリシー・模倣学習・Gym 環境が中心で、大規模な VLA の学習は含みません
 

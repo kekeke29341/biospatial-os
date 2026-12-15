@@ -1,6 +1,6 @@
 # ROS 2 interface design contract
 
-> **Status: design contract, not implemented.** このリポジトリは現在 in-process の Python 実装で動いており、`rclpy`・DDS・ROS 2 ノードは含みません。ここに書くのは、既存の `biospatial_os/interfaces/` をそのまま ROS 2 に移すためのトピック・メッセージ・TF・時刻同期の設計です。実装済みの機能と区別して読んでください。
+> **Status: design contract for a ROS 2 port; `rclpy` / DDS nodes are not implemented.** このリポジトリは in-process の Python 実装で動いています。トピック配信と QoS の相当物は `biospatial_os/bus/`（MessageBus、`PosePublisher`、`TFTreeSubscriber`）、時刻同期の相当物は `biospatial_os/streams/`（`ApproximateTimeSynchronizer`、`LatestCache`）に **in-process 実装とテスト** があり、ここではそれを ROS 2 のトピック・メッセージ・TF・時刻同期へどう移すかを書いています。ROS 2 ランタイムそのものは未実装です。
 
 ## 1. 現在の契約と ROS 2 の対応
 
@@ -11,6 +11,8 @@
 | `interfaces/messages.py` の `DetectedObject` | 2D 検出ラベルとインスタンスマスク | `biospatial_interfaces/msg/DetectedObject`（`Header` と `sensor_msgs/Image` マスク） |
 | `interfaces/messages.py` の `TaskGraph` / `TaskStep` / `MotionPrimitive` | 検証済みタスクグラフ | `biospatial_interfaces/msg/TaskGraph`、`/orchestrator/task_graph` |
 | `interfaces/tf_frames.py` の `TFTree.publish / lookup` | ラベル付き姿勢のフレームストア | `tf2_ros::TransformBroadcaster` と `Buffer.lookup_transform` |
+| `bus/` の `MessageBus` と `PosePublisher` / `TFTreeSubscriber`（in-process 実装済み） | トピック配信、QoS、TF 更新 | `rclpy` の Publisher / Subscription、`tf2_ros` |
+| `streams/` の `ApproximateTimeSynchronizer` / `LatestCache`（in-process 実装済み） | 複数ストリームの時刻同期と最新スナップショット | `message_filters` の ApproximateTime / Cache |
 | `compliance/audit.py` の `AuditLog` | ハッシュチェーン監査ログ | `/audit/events`（`biospatial_interfaces/msg/AuditEvent`）を受ける監査ノード |
 
 `Frame` には現在タイムスタンプと `frame_id` がありません。ROS 2 移植時は `builtin_interfaces/Time stamp` と `string frame_id` を追加し、ドライバで取得時刻を付ける前提です。
