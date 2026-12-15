@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # BioSpatial OS — environment setup.
 #
-# IMPORTANT: On this machine the default `python3` is 3.14, which does not yet
-# have reliable wheels for pybullet/numpy on arm64 macOS. We pin to python3.13.
+# BioSpatial OS - environment setup (Linux / macOS / WSL).
+# Uses Python 3.12 (the version verified in README; supported range is 3.10+).
+# Installs requirements-sim.txt, which includes PyBullet.
 #
 # Run this yourself (it needs network access to PyPI):
 #     bash scripts/setup.sh
@@ -11,9 +12,9 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
-PY=python3.13
+PY=python3.12
 if ! command -v "$PY" >/dev/null 2>&1; then
-  echo "python3.13 not found. Install it (e.g. 'brew install python@3.13') or edit PY in this script." >&2
+  echo "python3.12 not found. Install it or edit PY in this script." >&2
   exit 1
 fi
 
