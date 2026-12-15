@@ -15,11 +15,12 @@
 | [multi-sensor-sync.md](multi-sensor-sync.md) | 複数センサーの時刻同期・最新スナップショット・JSONL 収録の設計と計測 |
 | [benchmarks/pose-synthetic.md](benchmarks/pose-synthetic.md) | 合成点群での 6DoF 姿勢推定（PCA vs モデル ICP、遮蔽の影響） |
 | [benchmarks/behavior-cloning.md](benchmarks/behavior-cloning.md) | 模倣学習の比較（線形 vs MLP、1 ステップ誤差と閉ループ成功率） |
+| [benchmarks/vla-policy.md](benchmarks/vla-policy.md) | VLA 参照実装（画像＋言語指示→行動、注意による位置推定、反事実とアブレーション） |
 
 ## 公開版について
 
 このリポジトリは個人研究リポジトリの公開サブセットです。社内の過去のベンチマーク生ログや実験計画・調査メモ（`docs/wetlab/` など）、一部の作業メモや社内スクリプトは含めていません。技術文書中のそれらの古いパスは内部記録への参照です。
 
-一方、この公開版で新たに実装した機能のベンチマーク（`docs/benchmarks/pose-synthetic.*` と `docs/benchmarks/behavior-cloning.*`）は、誰でもコマンドで再現できる小さい成果物として同梱しています。
+一方、この公開版で新たに実装した機能のベンチマーク（`docs/benchmarks/pose-synthetic.*`、`behavior-cloning.*`、`vla-policy.*`）は、誰でもコマンドで再現できる小さい成果物として同梱しています。
 
 `datasets/biospatial-labware/references/`（Wikimedia Commons の参照写真）と、その収集スクリプトも公開版には含めていません。カタログのジオメトリはすべて公開寸法から生成した自作のパラメトリックメッシュです。

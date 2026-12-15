@@ -1,0 +1,171 @@
+{
+  "config": {
+    "seed": 0,
+    "train_episodes": 800,
+    "eval_episodes": 100,
+    "epochs": 30,
+    "extra_seeds": [
+      1,
+      2
+    ],
+    "policy": {
+      "image_size": 16,
+      "patch_size": 4,
+      "patch_dim": 16,
+      "embed_dim": 8,
+      "hidden_dim": 64,
+      "learning_rate": 0.003,
+      "weight_decay": 0.0001,
+      "batch_size": 64
+    },
+    "train_pairs": [
+      [
+        "pick",
+        "red"
+      ],
+      [
+        "pick",
+        "green"
+      ],
+      [
+        "grasp",
+        "green"
+      ],
+      [
+        "grasp",
+        "blue"
+      ],
+      [
+        "move",
+        "blue"
+      ],
+      [
+        "move",
+        "red"
+      ]
+    ],
+    "held_out_pairs": [
+      [
+        "pick",
+        "blue"
+      ],
+      [
+        "grasp",
+        "red"
+      ],
+      [
+        "move",
+        "green"
+      ]
+    ]
+  },
+  "demonstrations": 6204,
+  "test_transitions": 691,
+  "train_seconds": 1.43,
+  "collection_seconds": 0.38,
+  "one_step": {
+    "accuracy_all": 0.955,
+    "accuracy_train_pairs": 0.952,
+    "accuracy_held_out_pairs": 0.963,
+    "attention_localization_accuracy": 1.0
+  },
+  "closed_loop": {
+    "train_pairs": {
+      "success_rate": 1.0,
+      "mean_steps": 7.1
+    },
+    "held_out_pairs": {
+      "success_rate": 1.0,
+      "mean_steps": 6.7
+    },
+    "counterfactual_colour_swap": {
+      "success_rate": 0.99,
+      "mean_steps": 7.3
+    }
+  },
+  "counterfactual_actions": {
+    "informative_states": 643,
+    "action_match_rate": 0.986
+  },
+  "ablations": {
+    "language_blind_trained": {
+      "train_pairs": {
+        "success_rate": 0.21,
+        "mean_steps": 20.5
+      },
+      "held_out_pairs": {
+        "success_rate": 0.25,
+        "mean_steps": 19.5
+      },
+      "one_step": {
+        "accuracy_all": 0.441,
+        "accuracy_train_pairs": 0.42,
+        "accuracy_held_out_pairs": 0.497,
+        "attention_localization_accuracy": 0.489
+      },
+      "train_seconds": 1.36
+    },
+    "language_removed_at_test": {
+      "held_out_pairs": {
+        "success_rate": 0.05,
+        "mean_steps": 22.9
+      },
+      "one_step": {
+        "accuracy_all": 0.313,
+        "accuracy_train_pairs": 0.312,
+        "accuracy_held_out_pairs": 0.314,
+        "attention_localization_accuracy": 0.365
+      }
+    },
+    "blank_image": {
+      "held_out_pairs": {
+        "success_rate": 0.05,
+        "mean_steps": 22.9
+      },
+      "one_step": {
+        "accuracy_all": 0.301,
+        "accuracy_train_pairs": 0.302,
+        "accuracy_held_out_pairs": 0.298,
+        "attention_localization_accuracy": 0.036
+      }
+    },
+    "random_policy": {
+      "held_out_pairs": {
+        "success_rate": 0.12,
+        "mean_steps": 22.1
+      }
+    }
+  },
+  "seed_robustness": [
+    {
+      "seed": 1,
+      "train_pairs": {
+        "success_rate": 0.99,
+        "mean_steps": 7.9
+      },
+      "held_out_pairs": {
+        "success_rate": 1.0,
+        "mean_steps": 7.5
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.25,
+        "mean_steps": 19.4
+      }
+    },
+    {
+      "seed": 2,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "mean_steps": 7.5
+      },
+      "held_out_pairs": {
+        "success_rate": 1.0,
+        "mean_steps": 7.0
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.05,
+        "mean_steps": 22.9
+      }
+    }
+  ]
+}

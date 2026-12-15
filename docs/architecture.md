@@ -34,6 +34,10 @@
 
 `biospatial_os/learning/behavior_cloning.py` に、閉じた形のリッジ回帰 `LinearClone` と 2 隠れ層 tanh の `MLPClone`（NumPy、Adam、L2、パラメータの JSON 保存）があります。`experiments/bench_behavior_cloning.py` は 2 リンクアームの到達タスクで専門家のデモンストレーションを集め、1 ステップの行動誤差と閉ループ成功率を比較します（結果は [benchmarks/behavior-cloning.md](benchmarks/behavior-cloning.md)）。
 
+## VLA（Vision-Language-Action）の参照実装
+
+`biospatial_os/learning/vla.py` は、16 × 16 の卓上 RGB 画像・3 トークンの言語指示（動詞・色・名詞）・手先位置から 4 方向の行動を選ぶ `VLAPolicy` を実装しています。パッチ視覚エンコーダ（平均 RGB パッチ → 共有 MLP）、言語エンコーダ、言語クエリとパッチ特徴の内積による注意、注意重みでパッチ中心座標を加重平均したターゲット位置推定、行動ヘッドで構成します。逆伝播は NumPy で手書きし、テストで数値勾配と照合しています。`experiments/bench_vla.py` は 6 組の（動詞, 色）ペアの専門家デモで学習し、残り 3 組の未見ペア・反事実の色差し替え・言語なし学習・言語除去・空白画像・ランダム行動を比較します（結果は [benchmarks/vla-policy.md](benchmarks/vla-policy.md)）。
+
 ## バックエンドの差し替え
 
 シミュレータ固有の型が知覚や計画へ漏れないよう、契約を `interfaces/` と小さなプロトコルに寄せています。
