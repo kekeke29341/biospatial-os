@@ -1,0 +1,25 @@
+{
+  "id": "liquid_handler_ot2",
+  "name": "Benchtop liquid handler (OT-2 class)",
+  "category": "liquid_handler",
+  "size_mm": {
+    "x": 630.0,
+    "y": 570.0,
+    "z": 660.0
+  },
+  "mass_kg": 94.80239999999999,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/liquid_handler_ot2.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "automation"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=automation | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

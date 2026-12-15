@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biospatial.ai/schemas/scene.schema.json",
+  "title": "BioSpatial Lab Scene Template",
+  "type": "object",
+  "required": ["id", "name", "setting", "bench_m", "slots"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "setting": {
+      "type": "string",
+      "enum": ["university_wet_lab", "core_facility", "clinic_lab", "industrial_qc", "other"]
+    },
+    "bench_m": {
+      "type": "object",
+      "properties": {
+        "width": { "type": "number" },
+        "depth": { "type": "number" },
+        "height": { "type": "number" }
+      }
+    },
+    "slots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["slot_id", "role", "xy_m"],
+        "properties": {
+          "slot_id": { "type": "string" },
+          "role": { "type": "string" },
+          "xy_m": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "yaw_rad": { "type": "number" },
+          "accepts": { "type": "array", "items": { "type": "string" } },
+          "fixed_asset": { "type": "string" }
+        }
+      }
+    },
+    "spawn_distributions": {
+      "type": "object",
+      "description": "How clutter is sampled for sim episodes",
+      "additionalProperties": true
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  }
+}

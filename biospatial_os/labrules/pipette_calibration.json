@@ -1,0 +1,47 @@
+{
+  "schema": "biospatial.pipette_calibration.v0",
+  "note": "Stub coeffs for L2 error model. Replace with gravimetric (ISO 8655 weight method) when bench data exists. Units: relative bias multipliers on Technique knobs.",
+  "pipettes": {
+    "p200": {
+      "sys_err_rel_nominal": 0.008,
+      "rand_cv_nominal": 0.0025,
+      "air_cushion_base": -0.0015,
+      "shallow_immersion_gain": -0.04,
+      "tilt_gain_per_deg": -0.002,
+      "speed_over_gain": -0.015,
+      "no_prewet": -0.005,
+      "viscosity_log10_gain": -0.01,
+      "source": "synthetic_analytic_twin",
+      "n_gravimetric": 24,
+      "synthetic_fit": {
+        "correct": {
+          "mean_rel_err": -0.0005928300858898617,
+          "std": 0.0005554116902839713,
+          "n": 8
+        },
+        "shallow": {
+          "mean_rel_err": -0.029920495128834865,
+          "std": 0.0004991978166233822,
+          "n": 8
+        },
+        "fast": {
+          "mean_rel_err": -0.04010799512883487,
+          "std": 0.0005810391869818258,
+          "n": 8
+        }
+      }
+    },
+    "p20": {
+      "sys_err_rel_nominal": 0.01,
+      "rand_cv_nominal": 0.005,
+      "source": "literature_placeholder",
+      "n_gravimetric": 0
+    },
+    "p1000": {
+      "sys_err_rel_nominal": 0.008,
+      "rand_cv_nominal": 0.0025,
+      "source": "literature_placeholder",
+      "n_gravimetric": 0
+    }
+  }
+}

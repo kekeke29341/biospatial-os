@@ -1,0 +1,25 @@
+{
+  "id": "solvent_cabinet_small",
+  "name": "Underbench solvent cabinet",
+  "category": "other",
+  "size_mm": {
+    "x": 500.0,
+    "y": 550.0,
+    "z": 700.0
+  },
+  "mass_kg": 77.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/solvent_cabinet_small.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "storage"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=storage | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

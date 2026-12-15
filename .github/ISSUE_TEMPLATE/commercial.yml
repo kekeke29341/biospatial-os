@@ -1,0 +1,23 @@
+name: Commercial license
+description: For-profit use is not covered by the public license.
+title: "Commercial license"
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Research, study, and public institutions are free under PolyForm Noncommercial 1.0.0.
+        A company product, paid service, or for-profit use needs a separate license. See COMMERCIAL.md.
+  - type: textarea
+    id: use
+    attributes:
+      label: How you want to use BioSpatial
+      description: Product, service, or internal for-profit work. Do not include secrets.
+    validations:
+      required: true
+  - type: input
+    id: org
+    attributes:
+      label: Organization
+    validations:
+      required: true

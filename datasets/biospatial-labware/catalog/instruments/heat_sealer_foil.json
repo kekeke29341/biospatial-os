@@ -1,0 +1,25 @@
+{
+  "id": "heat_sealer_foil",
+  "name": "Foil heat sealer",
+  "category": "other",
+  "size_mm": {
+    "x": 350.0,
+    "y": 300.0,
+    "z": 300.0
+  },
+  "mass_kg": 12.6,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/heat_sealer_foil.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "automation"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=automation | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

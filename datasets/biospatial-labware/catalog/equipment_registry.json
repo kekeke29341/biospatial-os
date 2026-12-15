@@ -1,0 +1,5863 @@
+{
+  "version": "0.3.night-c86",
+  "policy": "Original parametric proxies from published footprints. Representative devices for scale only \u2014 not vendor CAD clones.",
+  "source": "biology_resarch BLENDER_LAB_EQUIPMENT_SCALE_REFERENCE + univ wet-lab surveys",
+  "equipment": [
+    {
+      "id": "centrifuge_benchtop_4bucket",
+      "name": "Benchtop plate centrifuge",
+      "category": "centrifuge",
+      "size_m": [
+        0.3,
+        0.3,
+        0.22
+      ],
+      "zone": "shared_instruments",
+      "graspable_payload": true,
+      "arm_task": "place_plate_on_centrifuge",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "mini_centrifuge",
+      "name": "Mini centrifuge",
+      "category": "centrifuge",
+      "size_m": [
+        0.23,
+        0.23,
+        0.13
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "thermocycler_96",
+      "name": "96-well thermocycler",
+      "category": "thermocycler",
+      "size_m": [
+        0.3,
+        0.36,
+        0.16
+      ],
+      "zone": "shared_instruments",
+      "arm_task": "place_pcr_plate_on_thermocycler",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "balance_analytical",
+      "name": "Analytical balance",
+      "category": "balance",
+      "size_m": [
+        0.24,
+        0.34,
+        0.18
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vortex_mixer",
+      "name": "Vortex mixer",
+      "category": "vortex",
+      "size_m": [
+        0.14,
+        0.16,
+        0.13
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "heat_block_dry",
+      "name": "Dry heat block / ThermoMixer class",
+      "category": "heat_block",
+      "size_m": [
+        0.21,
+        0.3,
+        0.14
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_reader_epoch",
+      "name": "Microplate reader (Epoch-class)",
+      "category": "plate_reader",
+      "size_m": [
+        0.32,
+        0.4,
+        0.32
+      ],
+      "zone": "shared_instruments",
+      "arm_task": "place_plate_in_reader",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_washer_405",
+      "name": "Microplate washer (405-class)",
+      "category": "other",
+      "size_m": [
+        0.36,
+        0.43,
+        0.25
+      ],
+      "zone": "shared_instruments",
+      "arm_task": "place_plate_in_washer",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_sealer_plateloc",
+      "name": "Thermal plate sealer",
+      "category": "other",
+      "size_m": [
+        0.22,
+        0.4,
+        0.58
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "liquid_handler_ot2",
+      "name": "Benchtop liquid handler (OT-2 class)",
+      "category": "liquid_handler",
+      "size_m": [
+        0.63,
+        0.57,
+        0.66
+      ],
+      "zone": "automation",
+      "arm_task": "handoff_plate_to_deck",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "biosafety_cabinet_4ft",
+      "name": "Class II biosafety cabinet 4 ft",
+      "category": "other",
+      "size_m": [
+        1.34,
+        0.82,
+        1.55
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "incubator_co2",
+      "name": "CO2 incubator (benchtop stack class)",
+      "category": "incubator",
+      "size_m": [
+        0.57,
+        0.51,
+        0.91
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fridge_4c",
+      "name": "Undercounter 4C refrigerator",
+      "category": "fridge",
+      "size_m": [
+        0.6,
+        0.63,
+        0.81
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "freezer_minus20",
+      "name": "Undercounter -20C freezer",
+      "category": "fridge",
+      "size_m": [
+        0.6,
+        0.62,
+        0.82
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "freezer_minus80",
+      "name": "Upright -80C ultra-low freezer",
+      "category": "fridge",
+      "size_m": [
+        0.85,
+        0.84,
+        1.98
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "chemical_cabinet",
+      "name": "Flammable chemical cabinet 30 gal",
+      "category": "other",
+      "size_m": [
+        1.09,
+        0.46,
+        1.12
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "water_bath",
+      "name": "Water bath",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.5,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gel_electrophoresis",
+      "name": "Horizontal gel electrophoresis tank",
+      "category": "other",
+      "size_m": [
+        0.28,
+        0.18,
+        0.1
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "nanodrop_class",
+      "name": "Microvolume spectrophotometer",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.28,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "microscope_inverted",
+      "name": "Inverted microscope",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.45,
+        0.55
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "autoclave_benchtop",
+      "name": "Benchtop autoclave",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.65,
+        0.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "consumables_shelving",
+      "name": "Tips/plates consumables rack",
+      "category": "other",
+      "size_m": [
+        1.4,
+        0.5,
+        1.8
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "orbital_shaker",
+      "name": "Orbital shaker",
+      "category": "shaker",
+      "size_m": [
+        0.42,
+        0.45,
+        0.18
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pcr_workstation",
+      "name": "PCR workstation hood",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.65,
+        0.95
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hotplate_stirrer",
+      "name": "Hot plate stirrer",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.28,
+        0.15
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ph_meter_station",
+      "name": "pH meter station",
+      "category": "other",
+      "size_m": [
+        0.18,
+        0.22,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "serological_pipet_aid",
+      "name": "Serological pipet aid",
+      "category": "pipette",
+      "size_m": [
+        0.08,
+        0.08,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gel_doc_imager",
+      "name": "Gel documentation imager",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.5,
+        0.7
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "flow_cytometer_benchtop",
+      "name": "Benchtop flow cytometer class",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.6,
+        0.55
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ultracentrifuge",
+      "name": "Floor ultracentrifuge class",
+      "category": "centrifuge",
+      "size_m": [
+        0.8,
+        0.9,
+        1.2
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ice_machine",
+      "name": "Lab ice machine",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.6,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "dishwasher_lab",
+      "name": "Lab glassware washer",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.75,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "solvent_cabinet_small",
+      "name": "Underbench solvent cabinet",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.55,
+        0.7
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryo_dewar",
+      "name": "LN2 cryo dewar",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.45,
+        1.1
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "multichannel_pipette_stand",
+      "name": "Multichannel pipette stand",
+      "category": "pipette",
+      "size_m": [
+        0.2,
+        0.15,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_hotel",
+      "name": "Room-temp plate hotel",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.45,
+        0.8
+      ],
+      "zone": "automation",
+      "arm_task": "handoff_plate",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "barcode_station",
+      "name": "Barcode label station",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sonicator_bath",
+      "name": "Bath sonicator",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "rotator_mixer",
+      "name": "Tube rotator mixer",
+      "category": "shaker",
+      "size_m": [
+        0.25,
+        0.25,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "microwave_lab",
+      "name": "Lab microwave",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.35
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fume_hood_6ft",
+      "name": "Chemical fume hood 6 ft",
+      "category": "other",
+      "size_m": [
+        1.8,
+        0.9,
+        1.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cold_room_door",
+      "name": "Cold room access facade",
+      "category": "fridge",
+      "size_m": [
+        1.2,
+        0.2,
+        2.1
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "elisa_washer_compact",
+      "name": "Compact ELISA washer",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.35,
+        0.22
+      ],
+      "zone": "shared_instruments",
+      "arm_task": "place_plate_in_washer",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "multimode_reader",
+      "name": "Multimode plate reader",
+      "category": "plate_reader",
+      "size_m": [
+        0.4,
+        0.48,
+        0.35
+      ],
+      "zone": "shared_instruments",
+      "arm_task": "place_plate_in_reader",
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cell_counter",
+      "name": "Automated cell counter",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.28
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryostat_class",
+      "name": "Cryostat class",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.8,
+        1.2
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "histology_processor",
+      "name": "Tissue processor class",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.7,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ln2_tank_large",
+      "name": "Large LN2 storage tank",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.8,
+        1.5
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "qpcr_machine",
+      "name": "qPCR real-time cycler",
+      "category": "thermocycler",
+      "size_m": [
+        0.34,
+        0.42,
+        0.45
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "nanodrop_one",
+      "name": "Microvolume UV-Vis (NanoDrop class)",
+      "category": "other",
+      "size_m": [
+        0.22,
+        0.28,
+        0.27
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "thermal_mixer_advanced",
+      "name": "Advanced thermal mixer",
+      "category": "heat_block",
+      "size_m": [
+        0.22,
+        0.32,
+        0.16
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_centrifuge_swing",
+      "name": "Swing-bucket plate centrifuge",
+      "category": "centrifuge",
+      "size_m": [
+        0.45,
+        0.5,
+        0.35
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "co2_incubator_stack",
+      "name": "Stacked CO2 incubator",
+      "category": "incubator",
+      "size_m": [
+        0.7,
+        0.7,
+        1.6
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "biosafety_cabinet_6ft",
+      "name": "Class II BSC 6 ft",
+      "category": "other",
+      "size_m": [
+        1.9,
+        0.85,
+        1.55
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "media_fridge",
+      "name": "Media refrigerator glass door",
+      "category": "fridge",
+      "size_m": [
+        0.7,
+        0.75,
+        1.8
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "waste_autoclave_bin_station",
+      "name": "Autoclave waste staging",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fluorescent_microscope",
+      "name": "Upright fluorescence microscope",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.5,
+        0.65
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "confocal_class",
+      "name": "Confocal microscope class",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.9,
+        1.5
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "western_blot_imager",
+      "name": "Western blot imager",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.5,
+        0.55
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "electroporator",
+      "name": "Electroporator",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "speedvac",
+      "name": "Vacuum concentrator",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.5,
+        0.4
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "lyophilizer",
+      "name": "Benchtop lyophilizer",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.6,
+        0.7
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pure_water_system",
+      "name": "Lab water purification",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "glasswash_sink",
+      "name": "Lab sink with drainboard",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.7,
+        0.95
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hplc_system",
+      "name": "HPLC system class",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.6,
+        0.7
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gc_ms_class",
+      "name": "GC-MS class",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        0.9
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "mass_spec_benchtop",
+      "name": "Benchtop mass spectrometer",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.8,
+        0.75
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "bioreactor_1l",
+      "name": "1L bioreactor class",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.55
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hypoxia_chamber",
+      "name": "Hypoxia workstation",
+      "category": "other",
+      "size_m": [
+        1.4,
+        0.8,
+        1.6
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryo_storage_rack",
+      "name": "Cryovial storage rack cabinet",
+      "category": "fridge",
+      "size_m": [
+        0.6,
+        0.55,
+        1.8
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "lab_office_desk",
+      "name": "Lab write-up desk",
+      "category": "other",
+      "size_m": [
+        1.4,
+        0.7,
+        0.75
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ppe_locker",
+      "name": "PPE locker",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.4,
+        1.8
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ngs_sequencer_benchtop",
+      "name": "Benchtop NGS sequencer class",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.65,
+        0.5
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "bioanalyzer_class",
+      "name": "Fragment analyzer / Bioanalyzer class",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.45,
+        0.4
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "digital_pcr",
+      "name": "Digital PCR system",
+      "category": "thermocycler",
+      "size_m": [
+        0.4,
+        0.5,
+        0.45
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "colony_picker",
+      "name": "Colony picker class",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.7,
+        0.8
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_sealer_adhesive",
+      "name": "Adhesive plate sealer",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.35,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "multichannel_reservoir_deck",
+      "name": "Multichannel pipette deck",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.25,
+        0.08
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "safety_shower_station",
+      "name": "Safety shower / eyewash facade",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.3,
+        2.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fire_cabinet",
+      "name": "Fire extinguisher cabinet",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.25,
+        0.8
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "liquid_handler_flex",
+      "name": "Liquid handler Flex class",
+      "category": "liquid_handler",
+      "size_m": [
+        0.87,
+        0.69,
+        0.84
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_stacker",
+      "name": "Plate stacker tower",
+      "category": "other",
+      "size_m": [
+        0.39,
+        0.2,
+        0.96
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "capper_decanpper",
+      "name": "Tube capper/decapper",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.45
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "microplate_hotel_cold",
+      "name": "Cooled plate hotel",
+      "category": "fridge",
+      "size_m": [
+        0.45,
+        0.55,
+        1.1
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "uv_crosslinker",
+      "name": "UV crosslinker",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gel_tank_vertical",
+      "name": "Vertical PAGE tank",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.15,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "power_supply_electro",
+      "name": "Electrophoresis power supply",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "transilluminator",
+      "name": "UV transilluminator",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.15
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "chemical_balance_top",
+      "name": "Top-loading balance",
+      "category": "balance",
+      "size_m": [
+        0.2,
+        0.28,
+        0.12
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "stir_hotplate_large",
+      "name": "Large hotplate stirrer",
+      "category": "other",
+      "size_m": [
+        0.28,
+        0.35,
+        0.18
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "colony_counter_manual",
+      "name": "Manual colony counter",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.35,
+        0.25
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "slide_scanner",
+      "name": "Slide scanner class",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.6,
+        0.5
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryostat_blade_station",
+      "name": "Cryostat blade station",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tissue_embedder",
+      "name": "Tissue embedding station",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.45
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "osmometer",
+      "name": "Osmometer",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "refractometer",
+      "name": "Digital refractometer",
+      "category": "other",
+      "size_m": [
+        0.18,
+        0.22,
+        0.15
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "microtome",
+      "name": "Rotary microtome",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.4
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "paraffin_dispenser",
+      "name": "Paraffin dispenser",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.35
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "acid_cabinet",
+      "name": "Acid storage cabinet",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.5,
+        1.1
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fluorometer_qubit",
+      "name": "Qubit-class fluorometer",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.25,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "blood_bank_fridge",
+      "name": "Blood bank refrigerator",
+      "category": "fridge",
+      "size_m": [
+        0.75,
+        0.8,
+        1.9
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plasma_freezer",
+      "name": "Plasma freezer",
+      "category": "fridge",
+      "size_m": [
+        0.75,
+        0.8,
+        1.9
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "incubator_shaker",
+      "name": "Incubator shaker",
+      "category": "shaker",
+      "size_m": [
+        0.7,
+        0.8,
+        0.9
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "water_polisher",
+      "name": "Point-of-use water polisher",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.55
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pass_through_hatch",
+      "name": "Pass-through hatch",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.4,
+        0.7
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "isolator_glovebox",
+      "name": "Isolator glovebox",
+      "category": "other",
+      "size_m": [
+        1.5,
+        0.9,
+        1.7
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tube_laser_marker",
+      "name": "Tube laser marker",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.45,
+        0.5
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sealer_peel_plate",
+      "name": "Plate peel/sealer",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.4,
+        0.45
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "amr_dock",
+      "name": "AMR charging dock",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.7,
+        0.4
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "label_printer",
+      "name": "Lab label printer",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "conductivity_meter",
+      "name": "Conductivity meter",
+      "category": "other",
+      "size_m": [
+        0.18,
+        0.22,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "dissolved_oxygen_meter",
+      "name": "Dissolved oxygen meter",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.25,
+        0.22
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "viscometer",
+      "name": "Rotational viscometer",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "densitometer",
+      "name": "Lab densitometer",
+      "category": "other",
+      "size_m": [
+        0.22,
+        0.28,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "titrator_auto",
+      "name": "Autotitrator",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.55
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "karl_fischer",
+      "name": "Karl Fischer titrator",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.5
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "melting_point_apparatus",
+      "name": "Melting point apparatus",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.3,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "polarimeter",
+      "name": "Polarimeter",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.3,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ftir_benchtop",
+      "name": "Benchtop FTIR",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.45
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "raman_benchtop",
+      "name": "Benchtop Raman",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.4
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "uvvis_spectrophotometer",
+      "name": "UV-Vis spectrophotometer",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.35
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fluorescence_spectrometer",
+      "name": "Fluorescence spectrometer",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.45
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cd_spectrometer",
+      "name": "Circular dichroism spectrometer",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.55,
+        0.5
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "dls_zetasizer",
+      "name": "DLS / Zetasizer class",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.5,
+        0.45
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hplc_fraction_collector",
+      "name": "HPLC fraction collector",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.45,
+        0.55
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "flash_chromatography",
+      "name": "Flash chromatography system",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.7
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tlc_imager",
+      "name": "TLC plate imager",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.45
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "chemiluminescence_imager",
+      "name": "Chemiluminescence imager",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.7
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "in_vivo_imager",
+      "name": "Small-animal imager class",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.8,
+        1.1
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "stereo_microscope",
+      "name": "Stereo microscope",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.5
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "dissecting_scope_stand",
+      "name": "Dissecting scope stand",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.55
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "live_cell_imager",
+      "name": "Live-cell imager",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.65,
+        0.8
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "high_content_imager",
+      "name": "High-content imager",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.8,
+        1.0
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "particle_counter_air",
+      "name": "Air particle counter",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.3
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "biocabinet_passbox",
+      "name": "BSC pass box",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.45,
+        0.55
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "laminar_flow_bench",
+      "name": "Horizontal laminar flow bench",
+      "category": "other",
+      "size_m": [
+        1.4,
+        0.75,
+        1.4
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pcr_cabinet_uv",
+      "name": "UV PCR cabinet",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.65,
+        1.1
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "anaerobic_chamber",
+      "name": "Anaerobic chamber",
+      "category": "other",
+      "size_m": [
+        1.6,
+        0.9,
+        1.5
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hypoxia_workstation",
+      "name": "Hypoxia workstation",
+      "category": "other",
+      "size_m": [
+        1.4,
+        0.85,
+        1.5
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "roller_bottle_incubator",
+      "name": "Roller bottle incubator",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        1.2
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "rocking_platform",
+      "name": "Rocking platform",
+      "category": "shaker",
+      "size_m": [
+        0.4,
+        0.35,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tube_revolver",
+      "name": "Tube revolver rotator",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "homogenizer_bead",
+      "name": "Bead mill homogenizer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "probe_sonicator",
+      "name": "Probe sonicator",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.55
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "french_press",
+      "name": "French press cell disruptor",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.7
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "microfluidizer",
+      "name": "Microfluidizer",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.55,
+        0.8
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "spray_dryer_lab",
+      "name": "Lab spray dryer",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.55,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "rotary_evaporator",
+      "name": "Rotary evaporator",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.85
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vacuum_oven",
+      "name": "Vacuum oven",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.55,
+        0.7
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "drying_oven",
+      "name": "Forced-air drying oven",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.65,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "muffle_furnace",
+      "name": "Muffle furnace",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.55,
+        0.7
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ice_flake_maker",
+      "name": "Flake ice maker",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.6,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "dry_ice_chest",
+      "name": "Dry ice chest",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        0.7
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryo_shipper",
+      "name": "LN2 cryo shipper",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.45,
+        0.7
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sample_storage_carousel",
+      "name": "Sample storage carousel",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.8,
+        1.6
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tube_store_automated",
+      "name": "Automated tube store",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.9,
+        2.0
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_hotel_ambient",
+      "name": "Ambient plate hotel",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        1.2
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tip_waste_station",
+      "name": "Tip waste station",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.55
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "reagent_chiller_deck",
+      "name": "Reagent chiller deck",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.25
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gripper_tool_changer",
+      "name": "Gripper tool changer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.35,
+        0.4
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "barcode_tunnel",
+      "name": "Barcode tunnel reader",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.45
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "solvent_recycling_unit",
+      "name": "Solvent recycling unit",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.6,
+        1.1
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gas_cylinder_rack",
+      "name": "Gas cylinder rack",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.5,
+        1.8
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "n2_generator",
+      "name": "Nitrogen generator",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.55,
+        1.4
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "compressor_oilfree",
+      "name": "Oil-free lab compressor",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        0.8
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vacuum_pump_diaphragm",
+      "name": "Diaphragm vacuum pump",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.35
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "eyewash_station",
+      "name": "Eyewash station",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        1.1
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "spill_kit_cabinet",
+      "name": "Spill kit cabinet",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.35,
+        0.9
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sharps_container_station",
+      "name": "Sharps container station",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.8
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "biosafety_waste_cart",
+      "name": "Biosafety waste cart",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        1.0
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "lab_cart_steel",
+      "name": "Steel lab cart",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.45,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "underbench_fridge",
+      "name": "Under-bench fridge",
+      "category": "fridge",
+      "size_m": [
+        0.6,
+        0.6,
+        0.85
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "underbench_freezer",
+      "name": "Under-bench freezer",
+      "category": "fridge",
+      "size_m": [
+        0.6,
+        0.6,
+        0.85
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "chromatography_fridge",
+      "name": "Chromatography refrigerator",
+      "category": "fridge",
+      "size_m": [
+        0.8,
+        0.75,
+        1.9
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "walk_in_cold_panel",
+      "name": "Walk-in cold room panel",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.2,
+        2.2
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "media_prep_kettle",
+      "name": "Media prep kettle",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.7,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "bottle_top_dispenser_stand",
+      "name": "Bottle-top dispenser stand",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.2,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pipette_calibrator",
+      "name": "Pipette calibrator",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.35,
+        0.4
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "thermal_cycler_384",
+      "name": "384-well thermal cycler",
+      "category": "thermocycler",
+      "size_m": [
+        0.35,
+        0.45,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gradient_thermocycler",
+      "name": "Gradient thermocycler",
+      "category": "thermocycler",
+      "size_m": [
+        0.35,
+        0.45,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "digital_slicer_vib",
+      "name": "Vibratome",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.4
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryo_ultramicrotome",
+      "name": "Cryo ultramicrotome",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.6,
+        0.7
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tem_sample_prep",
+      "name": "TEM sample prep station",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.6,
+        0.9
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sem_benchtop",
+      "name": "Benchtop SEM class",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.8,
+        1.2
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tape_station_lab",
+      "name": "Lab tape station",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "whiteboard_lab",
+      "name": "Lab whiteboard",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.05,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "monitor_arm_lab",
+      "name": "Lab monitor arm",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.7
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "server_mini_rack",
+      "name": "Mini server rack",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        1.2
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "icp_oes_class",
+      "name": "ICP-OES class",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.8,
+        1.1
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "icp_ms_class",
+      "name": "ICP-MS class",
+      "category": "other",
+      "size_m": [
+        1.4,
+        0.9,
+        1.2
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "lc_ms_class",
+      "name": "LC-MS class",
+      "category": "other",
+      "size_m": [
+        1.5,
+        0.9,
+        1.3
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gc_fid_class",
+      "name": "GC-FID class",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.6,
+        0.7
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "nmr_benchtop",
+      "name": "Benchtop NMR",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.7,
+        0.9
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "xrd_benchtop",
+      "name": "Benchtop XRD",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.8,
+        0.9
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "xrf_analyzer",
+      "name": "XRF analyzer",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.45
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "particle_sizer_laser",
+      "name": "Laser particle sizer",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.5
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "rheometer",
+      "name": "Rheometer",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.5,
+        0.7
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tensiometer",
+      "name": "Tensiometer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.35,
+        0.55
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "calorimeter_dsc",
+      "name": "DSC calorimeter",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.5
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tga_analyzer",
+      "name": "TGA analyzer",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.55
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "surface_plasmon_biacore",
+      "name": "SPR / Biacore class",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        0.7
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "octet_blia",
+      "name": "BLI / Octet class",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.6,
+        0.65
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "capillary_electrophoresis",
+      "name": "Capillary electrophoresis",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.7
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "western_blot_transfer",
+      "name": "Western blot transfer unit",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gel_dryer",
+      "name": "Gel dryer",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hybridization_oven",
+      "name": "Hybridization oven",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.55
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tissue_lyser",
+      "name": "Tissue lyser",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.4
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryomill",
+      "name": "Cryomill",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.55
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ball_mill_lab",
+      "name": "Lab ball mill",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.4,
+        0.45
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "freeze_grinder",
+      "name": "Freeze grinder",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cell_disruptor_bead",
+      "name": "Bead cell disruptor",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tangential_flow_filter",
+      "name": "Tangential flow filtration",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.8
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hollow_fiber_system",
+      "name": "Hollow fiber bioreactor",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.55,
+        0.9
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "wave_bioreactor",
+      "name": "Wave bioreactor",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.7,
+        0.8
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "spin_bioreactor",
+      "name": "Spin bioreactor",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.5,
+        0.7
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "perfusion_controller",
+      "name": "Perfusion controller",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.45
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "circulating_chiller",
+      "name": "Circulating chiller",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.5,
+        0.6
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "recirculating_heater",
+      "name": "Recirculating heater",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.45,
+        0.55
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ultrasonic_cleaner_large",
+      "name": "Large ultrasonic cleaner",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.4,
+        0.4
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "glassware_dryer",
+      "name": "Glassware dryer",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        1.0
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryo_cart",
+      "name": "Cryo cart",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        1.0
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "freezer_rack_inventory",
+      "name": "Freezer rack inventory terminal",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        1.2
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cold_trap",
+      "name": "Cold trap",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "schlenk_line",
+      "name": "Schlenk line manifold",
+      "category": "other",
+      "size_m": [
+        1.0,
+        0.4,
+        0.8
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fire_extinguisher_station",
+      "name": "Fire extinguisher station",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        1.0
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "first_aid_cabinet",
+      "name": "First aid cabinet",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.2,
+        0.5
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ppe_dispenser",
+      "name": "PPE dispenser",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.3,
+        0.8
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "glove_dispenser_triple",
+      "name": "Triple glove dispenser",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.2,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "co2_gas_mixer",
+      "name": "CO2 gas mixer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.4
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "o2_gas_mixer",
+      "name": "O2 gas mixer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.4
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "incubator_reach_in",
+      "name": "Reach-in incubator",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.75,
+        1.8
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plant_growth_chamber",
+      "name": "Plant growth chamber",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.8,
+        1.9
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "insectary_incubator",
+      "name": "Insectary incubator",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.65,
+        1.5
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "shaking_water_bath",
+      "name": "Shaking water bath",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.4,
+        0.4
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "bottle_washer",
+      "name": "Bottle washer",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "media_fill_pump",
+      "name": "Media fill pump",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "peristaltic_pump_rack",
+      "name": "Peristaltic pump rack",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.3,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "syringe_pump_stack",
+      "name": "Syringe pump stack",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.4
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "valve_manifold_deck",
+      "name": "Valve manifold deck",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.35,
+        0.2
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "deck_tip_carousel",
+      "name": "Tip carousel deck",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.35
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_delidder",
+      "name": "Plate delidder",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.4,
+        0.45
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_labeler",
+      "name": "Plate labeler",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.5
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tube_capping_station",
+      "name": "Tube capping station",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.55
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vial_filler_lab",
+      "name": "Lab vial filler",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.7
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "crimper_vial",
+      "name": "Vial crimper",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.25,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "decapper_automated",
+      "name": "Automated decapper",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.5
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sample_tracker_rfid",
+      "name": "RFID sample tracker",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.25
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ln2_auto_fill",
+      "name": "LN2 auto-fill station",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.6,
+        1.4
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "glovebox_antechamber",
+      "name": "Glovebox antechamber",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.7
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "clean_booth",
+      "name": "Softwall clean booth",
+      "category": "other",
+      "size_m": [
+        1.5,
+        1.5,
+        2.2
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pass_through_fridge",
+      "name": "Pass-through fridge",
+      "category": "fridge",
+      "size_m": [
+        0.8,
+        0.7,
+        1.8
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "chemical_fume_snorkel",
+      "name": "Fume snorkel arm",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        1.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "balance_enclosure",
+      "name": "Balance enclosure",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.55,
+        0.7
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "powder_hood",
+      "name": "Powder containment hood",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.7,
+        1.4
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "weighing_boat_dispenser",
+      "name": "Weighing boat dispenser",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.2,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "parafilm_dispenser",
+      "name": "Parafilm dispenser",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.15,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ups_lab",
+      "name": "Lab UPS",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.7
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "emergency_power_panel",
+      "name": "Emergency power panel",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.2,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "kimwipe_dispenser",
+      "name": "Kimwipe dispenser",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hand_sanitizer_station",
+      "name": "Hand sanitizer station",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        1.1
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "qpcr_384_block",
+      "name": "384-well qPCR block",
+      "category": "thermocycler",
+      "size_m": [
+        0.4,
+        0.45,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "digital_pcr_chip",
+      "name": "Digital PCR chip reader",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.4
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sanger_sequencer",
+      "name": "Sanger sequencer class",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.55,
+        0.55
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "nanopore_sequencer",
+      "name": "Nanopore sequencer",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.15
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "library_prep_deck",
+      "name": "NGS library prep deck",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.35
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fragment_analyzer",
+      "name": "Fragment analyzer",
+      "category": "other",
+      "size_m": [
+        0.36,
+        0.51,
+        0.61
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tape_station_ngs",
+      "name": "TapeStation class",
+      "category": "other",
+      "size_m": [
+        0.435,
+        0.51,
+        0.445
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "bioanalyzer_2100",
+      "name": "Bioanalyzer 2100 class",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "covaris_sonicator",
+      "name": "Covaris-class sonicator",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "magnetic_rack_96",
+      "name": "96-well magnetic rack",
+      "category": "other",
+      "size_m": [
+        0.2,
+        0.15,
+        0.08
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "thermocycler_fast",
+      "name": "Fast thermocycler",
+      "category": "thermocycler",
+      "size_m": [
+        0.35,
+        0.4,
+        0.28
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "isothermal_amp_block",
+      "name": "Isothermal amp block",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "elisa_reader_compact",
+      "name": "Compact ELISA reader",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "multiplex_bead_reader",
+      "name": "Multiplex bead reader",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        0.5
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cytometer_spectral",
+      "name": "Spectral cytometer class",
+      "category": "other",
+      "size_m": [
+        1.0,
+        0.8,
+        0.9
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cell_sorter_benchtop",
+      "name": "Benchtop cell sorter",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.7,
+        0.85
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hemocytometer_station",
+      "name": "Hemocytometer station",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "viability_analyzer",
+      "name": "Cell viability analyzer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hypoxia_glovebox",
+      "name": "Hypoxia glovebox",
+      "category": "other",
+      "size_m": [
+        1.3,
+        0.8,
+        1.4
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cage_change_station",
+      "name": "Cage change station",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.7,
+        1.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "bedding_disposal_unit",
+      "name": "Bedding disposal unit",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.6,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "autoclave_pass_through",
+      "name": "Pass-through autoclave",
+      "category": "other",
+      "size_m": [
+        1.4,
+        1.0,
+        1.8
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ethylene_oxide_sterilizer",
+      "name": "EtO sterilizer class",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.8,
+        1.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "h2o2_vapor_unit",
+      "name": "H2O2 vapor unit",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        1.1
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "uv_tower_robot",
+      "name": "UV disinfection tower",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        1.6
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "floor_scrubber_lab",
+      "name": "Lab floor scrubber",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        1.0
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "chemical_shower_booth",
+      "name": "Chemical shower booth",
+      "category": "other",
+      "size_m": [
+        1.0,
+        1.0,
+        2.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "spill_containment_pallet",
+      "name": "Spill containment pallet",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.8,
+        0.2
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "flammable_cabinet_large",
+      "name": "Large flammable cabinet",
+      "category": "other",
+      "size_m": [
+        1.1,
+        0.55,
+        1.7
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "corrosive_cabinet",
+      "name": "Corrosive cabinet",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.5,
+        1.1
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "compressed_gas_cabinet",
+      "name": "Compressed gas cabinet",
+      "category": "other",
+      "size_m": [
+        1.0,
+        0.55,
+        1.9
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "solvent_still",
+      "name": "Solvent still",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        1.0
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "rotovap_chiller",
+      "name": "Rotovap chiller",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.55
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vacuum_manifold_spe",
+      "name": "SPE vacuum manifold",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.3,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "nitrogen_evaporator",
+      "name": "N2 evaporator",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.5
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "centrifugal_evaporator",
+      "name": "Centrifugal evaporator",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.45
+      ],
+      "zone": "shared_instruments",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_centrifuge_mini",
+      "name": "Mini plate centrifuge",
+      "category": "centrifuge",
+      "size_m": [
+        0.3,
+        0.3,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "swing_bucket_rotor_rack",
+      "name": "Swing-bucket rotor rack",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.5
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fixed_angle_rotor_rack",
+      "name": "Fixed-angle rotor rack",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.5
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryovial_thaw_station",
+      "name": "Cryovial thaw station",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "water_jacket_incubator",
+      "name": "Water-jacket incubator",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.65,
+        0.9
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tri_gas_incubator",
+      "name": "Tri-gas incubator",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.65,
+        0.9
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "shaker_incubator_floor",
+      "name": "Floor shaker incubator",
+      "category": "shaker",
+      "size_m": [
+        0.9,
+        0.8,
+        1.2
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "orbital_shaker_large",
+      "name": "Large orbital shaker",
+      "category": "shaker",
+      "size_m": [
+        0.7,
+        0.6,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "reciprocal_shaker",
+      "name": "Reciprocal shaker",
+      "category": "shaker",
+      "size_m": [
+        0.5,
+        0.4,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "3d_rotator",
+      "name": "3D rotator",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "nutating_mixer",
+      "name": "Nutating mixer",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vortex_genie_rack",
+      "name": "Multi-tube vortex rack",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.25,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plate_crane",
+      "name": "Plate crane",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        1.4
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "mobile_robot_amr",
+      "name": "Lab AMR base",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.6,
+        0.4
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "docking_plate_hotel",
+      "name": "Docking plate hotel",
+      "category": "other",
+      "size_m": [
+        0.55,
+        0.5,
+        1.3
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "lims_kiosk",
+      "name": "LIMS kiosk",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.4,
+        1.4
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fluorescence_stereo",
+      "name": "Fluorescence stereo scope",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.55
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "lightsheet_microscope",
+      "name": "Light-sheet microscope",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.9,
+        1.4
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "spinning_disk_confocal",
+      "name": "Spinning-disk confocal",
+      "category": "other",
+      "size_m": [
+        1.1,
+        0.9,
+        1.3
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tirem_microscope",
+      "name": "TIRF microscope class",
+      "category": "other",
+      "size_m": [
+        1.0,
+        0.8,
+        1.2
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "laser_safety_curtain",
+      "name": "Laser safety curtain",
+      "category": "other",
+      "size_m": [
+        1.5,
+        0.1,
+        2.2
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "fume_arm_snorkel",
+      "name": "Articulated fume arm",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.5,
+        1.6
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "downdraft_table",
+      "name": "Downdraft table",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.7,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "biosafety_waste_autoclave",
+      "name": "Waste autoclave",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.8,
+        1.4
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "heat_sealer_foil",
+      "name": "Foil heat sealer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.3
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cap_mat_applicator",
+      "name": "Cap mat applicator",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.35
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tube_picker_robot",
+      "name": "Tube picker robot",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        1.0
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "label_applicator_auto",
+      "name": "Auto label applicator",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.55
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "print_apply_station",
+      "name": "Print-and-apply station",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.7
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sample_receipt_bench",
+      "name": "Sample receipt bench",
+      "category": "other",
+      "size_m": [
+        1.5,
+        0.7,
+        0.9
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "accessioning_scanner",
+      "name": "Accessioning scanner",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pathology_grossing",
+      "name": "Pathology grossing station",
+      "category": "other",
+      "size_m": [
+        1.6,
+        0.8,
+        1.5
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryostat_chamber",
+      "name": "Cryostat chamber",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        1.2
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "staining_autostainer",
+      "name": "IHC autostainer",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.7,
+        1.1
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "coverslipper",
+      "name": "Coverslipper",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.55,
+        0.7
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "slide_printer",
+      "name": "Slide printer",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.4
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cassette_printer",
+      "name": "Cassette printer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.35,
+        0.35
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "tissue_processor_vacuum",
+      "name": "Vacuum tissue processor",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "embedding_center",
+      "name": "Embedding center",
+      "category": "other",
+      "size_m": [
+        0.9,
+        0.6,
+        0.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "floatation_bath",
+      "name": "Floatation bath",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.25
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "slide_dryer_oven",
+      "name": "Slide dryer oven",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.4
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "superres_microscope",
+      "name": "Super-resolution microscope",
+      "category": "other",
+      "size_m": [
+        1.2,
+        1.0,
+        1.4
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "em_grid_coater",
+      "name": "EM grid coater",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.55
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "critical_point_dryer",
+      "name": "Critical point dryer",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.5
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sputter_coater",
+      "name": "Sputter coater",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.5
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "plasma_cleaner",
+      "name": "Plasma cleaner",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "glow_discharge_unit",
+      "name": "Glow discharge unit",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.35
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vibrotome_compresstome",
+      "name": "Compresstome",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.45
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vibratome_bath",
+      "name": "Vibratome bath",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.25
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "organ_bath_system",
+      "name": "Organ bath system",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        0.45
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "patch_clamp_rig",
+      "name": "Patch-clamp rig",
+      "category": "other",
+      "size_m": [
+        1.0,
+        0.8,
+        1.2
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "electrophys_amp_rack",
+      "name": "Electrophys amp rack",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        1.4
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "faraday_cage",
+      "name": "Faraday cage",
+      "category": "other",
+      "size_m": [
+        1.2,
+        1.0,
+        2.0
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vibration_isolation_table",
+      "name": "Vibration isolation table",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.9,
+        0.8
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "optical_table_4x8",
+      "name": "Optical table 4x8",
+      "category": "other",
+      "size_m": [
+        2.4,
+        1.2,
+        0.8
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sharps_mailback_kiosk",
+      "name": "Sharps mailback kiosk",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        1.2
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "eye_wash_portable",
+      "name": "Portable eyewash",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.5
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "spill_pillow_bin",
+      "name": "Spill pillow bin",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.3,
+        0.5
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "lab_coat_hook_rack",
+      "name": "Lab coat hook rack",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.2,
+        1.6
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "shoe_cover_dispenser",
+      "name": "Shoe cover dispenser",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.9
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hand_wash_sink",
+      "name": "Hand wash sink",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "di_water_tap_station",
+      "name": "DI water tap station",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        1.0
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ice_bucket_cart",
+      "name": "Ice bucket cart",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.4,
+        0.9
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "dry_ice_maker",
+      "name": "Dry ice maker",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.5,
+        0.8
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ln2_phase_separator",
+      "name": "LN2 phase separator",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        0.7
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryo_glove_station",
+      "name": "Cryo glove station",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.8
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "freezer_alarm_panel",
+      "name": "Freezer alarm panel",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.15,
+        0.4
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "temp_logger_dock",
+      "name": "Temp logger dock",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.2
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "chart_recorder",
+      "name": "Chart recorder",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.25
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "multichannel_electronic",
+      "name": "Electronic multichannel pipette",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.15,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "pipette_controller_aid",
+      "name": "Pipette controller aid",
+      "category": "other",
+      "size_m": [
+        0.15,
+        0.1,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "reagent_reservoir_chiller",
+      "name": "Reagent reservoir chiller",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ice_pan_station",
+      "name": "Ice pan station",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.3,
+        0.15
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "benchtop_cooler_pcr",
+      "name": "PCR benchtop cooler",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.15
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "heat_block_dual",
+      "name": "Dual heat block",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "thermocycler_gradient_384",
+      "name": "384 gradient thermocycler",
+      "category": "thermocycler",
+      "size_m": [
+        0.4,
+        0.45,
+        0.3
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "qpcr_fast_96",
+      "name": "Fast 96 qPCR",
+      "category": "thermocycler",
+      "size_m": [
+        0.4,
+        0.45,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gel_cast_station",
+      "name": "Gel casting station",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.35,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "blotting_tank_wet",
+      "name": "Wet blotting tank",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.25,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "semi_dry_blotter",
+      "name": "Semi-dry blotter",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.15
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "power_supply_dual",
+      "name": "Dual power supply",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.25
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "uv_transilluminator_blue",
+      "name": "Blue-light transilluminator",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.2
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "gel_doc_compact",
+      "name": "Compact gel doc",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.4,
+        0.55
+      ],
+      "zone": "imaging",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "colony_picker_auto",
+      "name": "Automated colony picker",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.7,
+        0.9
+      ],
+      "zone": "automation",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "transformation_station",
+      "name": "Transformation station",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.4,
+        0.4
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "electroporation_cuvette_rack",
+      "name": "Cuvette rack station",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.2,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "competent_cell_freezer",
+      "name": "Competent-cell freezer",
+      "category": "fridge",
+      "size_m": [
+        0.6,
+        0.55,
+        0.85
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "media_bottle_warmer",
+      "name": "Media bottle warmer",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.35
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "water_bath_circulating",
+      "name": "Circulating water bath",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.4,
+        0.4
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "oil_bath_heating",
+      "name": "Heating oil bath",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.35,
+        0.4
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sand_bath_heating",
+      "name": "Heating sand bath",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.3,
+        0.3
+      ],
+      "zone": "support",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "hotplate_ceramic",
+      "name": "Ceramic hotplate",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.3,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "overhead_stirrer",
+      "name": "Overhead stirrer",
+      "category": "other",
+      "size_m": [
+        0.25,
+        0.25,
+        0.55
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "magnetic_stirrer_multi",
+      "name": "Multi-position stirrer",
+      "category": "other",
+      "size_m": [
+        0.45,
+        0.35,
+        0.2
+      ],
+      "zone": "prep_bench",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "desiccator_cabinet",
+      "name": "Desiccator cabinet",
+      "category": "other",
+      "size_m": [
+        0.5,
+        0.45,
+        0.7
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "vacuum_desiccator",
+      "name": "Vacuum desiccator",
+      "category": "other",
+      "size_m": [
+        0.35,
+        0.35,
+        0.4
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "humidity_chamber",
+      "name": "Humidity chamber",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.55,
+        0.8
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "stability_chamber",
+      "name": "Stability chamber",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.75,
+        1.8
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "photostability_chamber",
+      "name": "Photostability chamber",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.65,
+        1.5
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "walk_in_incubator_panel",
+      "name": "Walk-in incubator panel",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.2,
+        2.2
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cold_room_shelving",
+      "name": "Cold room shelving",
+      "category": "other",
+      "size_m": [
+        1.2,
+        0.5,
+        2.0
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "freezer_inventory_terminal",
+      "name": "Freezer inventory terminal",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.3,
+        1.2
+      ],
+      "zone": "freezer_alley",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "sample_box_carousel",
+      "name": "Sample box carousel",
+      "category": "other",
+      "size_m": [
+        0.6,
+        0.6,
+        1.0
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cryobox_rack_tower",
+      "name": "Cryobox rack tower",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.4,
+        1.6
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "ln2_supply_line",
+      "name": "LN2 supply line panel",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.2,
+        1.5
+      ],
+      "zone": "cold_culture",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "o2_monitor_panel",
+      "name": "O2 monitor panel",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.15,
+        0.4
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "co2_monitor_panel",
+      "name": "CO2 monitor panel",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.15,
+        0.4
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "airflow_alarm_panel",
+      "name": "Airflow alarm panel",
+      "category": "other",
+      "size_m": [
+        0.3,
+        0.15,
+        0.35
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "bsc_uv_lamp_unit",
+      "name": "BSC UV lamp unit",
+      "category": "other",
+      "size_m": [
+        0.4,
+        0.2,
+        0.15
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "cleanroom_garment_locker",
+      "name": "Cleanroom garment locker",
+      "category": "other",
+      "size_m": [
+        0.8,
+        0.5,
+        2.0
+      ],
+      "zone": "storage",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "air_shower_booth",
+      "name": "Air shower booth",
+      "category": "other",
+      "size_m": [
+        1.2,
+        1.2,
+        2.2
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    },
+    {
+      "id": "passbox_active",
+      "name": "Active pass box",
+      "category": "other",
+      "size_m": [
+        0.7,
+        0.5,
+        0.7
+      ],
+      "zone": "bsc",
+      "arm_task": null,
+      "status": "done",
+      "mesh_lod": 5
+    }
+  ],
+  "room": {
+    "id": "univ_wetlab_suite_v2",
+    "size_m": [
+      18.0,
+      14.0,
+      3.0
+    ],
+    "corridors": {
+      "main": {
+        "origin_m": [
+          0.5,
+          2.0
+        ],
+        "size_m": [
+          13.0,
+          1.8
+        ]
+      },
+      "cross": {
+        "origin_m": [
+          6.6,
+          4.0
+        ],
+        "size_m": [
+          1.6,
+          8.5
+        ]
+      }
+    },
+    "cold_room": {
+      "origin_m": [
+        14.0,
+        0.4
+      ],
+      "size_m": [
+        3.6,
+        5.6
+      ],
+      "door": "west"
+    },
+    "zones": {
+      "freezer_alley": {
+        "origin_m": [
+          0.6,
+          0.35
+        ],
+        "size_m": [
+          12.8,
+          1.4
+        ]
+      },
+      "prep_bench": {
+        "origin_m": [
+          0.6,
+          4.2
+        ],
+        "size_m": [
+          5.6,
+          3.0
+        ]
+      },
+      "arm_cell": {
+        "origin_m": [
+          2.2,
+          5.0
+        ],
+        "size_m": [
+          1.4,
+          1.2
+        ]
+      },
+      "shared_instruments": {
+        "origin_m": [
+          8.6,
+          4.2
+        ],
+        "size_m": [
+          5.0,
+          3.0
+        ]
+      },
+      "automation": {
+        "origin_m": [
+          0.6,
+          8.6
+        ],
+        "size_m": [
+          5.6,
+          2.8
+        ]
+      },
+      "bsc": {
+        "origin_m": [
+          8.6,
+          8.6
+        ],
+        "size_m": [
+          5.0,
+          2.8
+        ]
+      },
+      "cold_culture": {
+        "origin_m": [
+          14.2,
+          0.7
+        ],
+        "size_m": [
+          3.2,
+          5.0
+        ]
+      },
+      "storage": {
+        "origin_m": [
+          0.6,
+          12.0
+        ],
+        "size_m": [
+          5.0,
+          1.6
+        ]
+      },
+      "imaging": {
+        "origin_m": [
+          6.4,
+          12.0
+        ],
+        "size_m": [
+          5.0,
+          1.6
+        ]
+      },
+      "support": {
+        "origin_m": [
+          12.0,
+          12.0
+        ],
+        "size_m": [
+          5.5,
+          1.6
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "orbital_shaker",
+  "name": "Orbital shaker",
+  "category": "shaker",
+  "size_mm": {
+    "x": 420.0,
+    "y": 450.0,
+    "z": 180.0
+  },
+  "mass_kg": 13.608,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/orbital_shaker.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "prep_bench"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=prep_bench | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

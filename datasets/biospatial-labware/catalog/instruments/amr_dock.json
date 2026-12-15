@@ -1,0 +1,25 @@
+{
+  "id": "amr_dock",
+  "name": "AMR charging dock",
+  "category": "other",
+  "size_mm": {
+    "x": 700.0,
+    "y": 700.0,
+    "z": 400.0
+  },
+  "mass_kg": 78.39999999999999,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/amr_dock.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "automation"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=automation | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

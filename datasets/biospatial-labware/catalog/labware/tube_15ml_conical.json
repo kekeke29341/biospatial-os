@@ -1,0 +1,38 @@
+{
+  "id": "tube_15ml_conical",
+  "name": "15 mL conical centrifuge tube",
+  "category": "tube",
+  "footprint": "none",
+  "size_mm": {
+    "x": 17.0,
+    "y": 17.0,
+    "z": 120.0
+  },
+  "mass_g": {
+    "empty_min": 6,
+    "empty_max": 10,
+    "filled_min": 10,
+    "filled_max": 25
+  },
+  "optics": {
+    "transparency": "translucent",
+    "typical_color_rgba": [
+      0.85,
+      0.87,
+      0.9,
+      0.55
+    ]
+  },
+  "grasp": {
+    "graspable": true,
+    "preferred": "body",
+    "min_finger_span_mm": 18
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/tube_15ml.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "centrifuge_load"
+  ]
+}

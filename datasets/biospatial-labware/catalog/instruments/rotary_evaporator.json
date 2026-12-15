@@ -1,0 +1,25 @@
+{
+  "id": "rotary_evaporator",
+  "name": "Rotary evaporator",
+  "category": "other",
+  "size_mm": {
+    "x": 500.0,
+    "y": 450.0,
+    "z": 850.0
+  },
+  "mass_kg": 76.5,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/rotary_evaporator.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "support"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=support | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

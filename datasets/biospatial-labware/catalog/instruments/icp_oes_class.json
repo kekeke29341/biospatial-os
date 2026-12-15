@@ -1,0 +1,25 @@
+{
+  "id": "icp_oes_class",
+  "name": "ICP-OES class",
+  "category": "other",
+  "size_mm": {
+    "x": 1200.0,
+    "y": 800.0,
+    "z": 1100.0
+  },
+  "mass_kg": 422.40000000000003,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/icp_oes_class.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "shared_instruments"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=shared_instruments | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

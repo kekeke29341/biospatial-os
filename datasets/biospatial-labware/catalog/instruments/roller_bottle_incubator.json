@@ -1,0 +1,25 @@
+{
+  "id": "roller_bottle_incubator",
+  "name": "Roller bottle incubator",
+  "category": "other",
+  "size_mm": {
+    "x": 800.0,
+    "y": 700.0,
+    "z": 1200.0
+  },
+  "mass_kg": 268.79999999999995,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/roller_bottle_incubator.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "cold_culture"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=cold_culture | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

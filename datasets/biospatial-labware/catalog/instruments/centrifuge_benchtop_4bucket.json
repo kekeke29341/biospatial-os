@@ -1,0 +1,93 @@
+{
+  "id": "centrifuge_benchtop_4bucket",
+  "name": "Benchtop centrifuge (4-place microplate rotor class)",
+  "category": "centrifuge",
+  "size_mm": {
+    "x": 300,
+    "y": 300,
+    "z": 220
+  },
+  "mass_kg": 35.0,
+  "load_interfaces": [
+    {
+      "kind": "swing_bucket_rotor",
+      "accepts": [
+        "ansi_sbs_96_shallow",
+        "ansi_sbs_96_deepwell",
+        "ansi_sbs_pcr_96"
+      ],
+      "n_slots": 4,
+      "capture_radius_mm": 8.0,
+      "max_imbalance_g": 30.0
+    }
+  ],
+  "adjudication": {
+    "mode": "rotor_imbalance",
+    "reference": "docs/iiv-bench.md / Eppendorf 5810-class 30 g limit"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/centrifuge_benchtop_4bucket.obj",
+    "mujoco_xml": "assets/mujoco/rotor_demo.xml"
+  },
+  "tags": [
+    "university_wet_lab",
+    "iiv",
+    "shared_equipment",
+    "station_cell"
+  ],
+  "volumes": {
+    "keep_out": [
+      {
+        "id": "centrifuge_body",
+        "shape": "cylinder",
+        "frame": "instrument",
+        "center_m": [0.0, 0.0, 0.0],
+        "radius_m": 0.12,
+        "half_height_m": 0.11
+      },
+      {
+        "id": "centrifuge_lid",
+        "shape": "cylinder",
+        "frame": "instrument",
+        "center_m": [0.0, 0.0, 0.115],
+        "radius_m": 0.105,
+        "half_height_m": 0.02
+      }
+    ],
+    "keep_in": [
+      {
+        "id": "bucket_0_access",
+        "shape": "cylinder",
+        "frame": "instrument",
+        "center_m": [0.06, 0.0, 0.05],
+        "radius_m": 0.028,
+        "half_height_m": 0.035
+      },
+      {
+        "id": "bucket_1_access",
+        "shape": "cylinder",
+        "frame": "instrument",
+        "center_m": [0.0, 0.06, 0.05],
+        "radius_m": 0.028,
+        "half_height_m": 0.035
+      },
+      {
+        "id": "bucket_2_access",
+        "shape": "cylinder",
+        "frame": "instrument",
+        "center_m": [-0.06, 0.0, 0.05],
+        "radius_m": 0.028,
+        "half_height_m": 0.035
+      },
+      {
+        "id": "bucket_3_access",
+        "shape": "cylinder",
+        "frame": "instrument",
+        "center_m": [0.0, -0.06, 0.05],
+        "radius_m": 0.028,
+        "half_height_m": 0.035
+      }
+    ]
+  },
+  "notes": "Geometry is a visual proxy; adjudication uses labrules rotor model. keep-out = body+lid; keep-in = four bucket access corridors. | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

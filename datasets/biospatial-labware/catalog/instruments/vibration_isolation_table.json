@@ -1,0 +1,25 @@
+{
+  "id": "vibration_isolation_table",
+  "name": "Vibration isolation table",
+  "category": "other",
+  "size_mm": {
+    "x": 1200.0,
+    "y": 900.0,
+    "z": 800.0
+  },
+  "mass_kg": 345.6,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/vibration_isolation_table.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "imaging"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=imaging | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

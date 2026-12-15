@@ -1,0 +1,25 @@
+{
+  "id": "lab_coat_hook_rack",
+  "name": "Lab coat hook rack",
+  "category": "other",
+  "size_mm": {
+    "x": 800.0,
+    "y": 200.0,
+    "z": 1600.0
+  },
+  "mass_kg": 102.40000000000002,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/lab_coat_hook_rack.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "storage"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=storage | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

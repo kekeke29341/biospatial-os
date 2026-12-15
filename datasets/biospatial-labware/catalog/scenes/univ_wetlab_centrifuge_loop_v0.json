@@ -1,0 +1,91 @@
+{
+  "id": "univ_wetlab_centrifuge_loop_v0",
+  "name": "University wet lab \u2014 centrifuge loading loop",
+  "setting": "university_wet_lab",
+  "bench_m": {
+    "width": 0.8,
+    "depth": 0.9,
+    "height": 0.3
+  },
+  "slots": [
+    {
+      "slot_id": "nest_plate_a",
+      "role": "home_nest",
+      "xy_m": [
+        0.4,
+        -0.12
+      ],
+      "accepts": [
+        "ansi_sbs_96_shallow",
+        "ansi_sbs_96_deepwell"
+      ]
+    },
+    {
+      "slot_id": "nest_rack_b",
+      "role": "home_nest",
+      "xy_m": [
+        0.4,
+        0.12
+      ],
+      "accepts": [
+        "tube_rack_15ml_24",
+        "tip_rack_96_universal"
+      ]
+    },
+    {
+      "slot_id": "centrifuge",
+      "role": "instrument",
+      "xy_m": [
+        0.55,
+        0.0
+      ],
+      "fixed_asset": "centrifuge_benchtop_4bucket",
+      "accepts": [
+        "ansi_sbs_96_shallow",
+        "ansi_sbs_96_deepwell",
+        "ansi_sbs_pcr_96"
+      ]
+    },
+    {
+      "slot_id": "balance",
+      "role": "instrument",
+      "xy_m": [
+        0.25,
+        0.25
+      ],
+      "fixed_asset": "balance_analytical",
+      "accepts": [
+        "*"
+      ]
+    },
+    {
+      "slot_id": "clutter_zone",
+      "role": "spawn",
+      "xy_m": [
+        0.35,
+        0.0
+      ],
+      "accepts": [
+        "*"
+      ]
+    }
+  ],
+  "spawn_distributions": {
+    "n_clutter": {
+      "min": 2,
+      "max": 4
+    },
+    "labware_weights": {
+      "ansi_sbs_96_shallow": 0.45,
+      "ansi_sbs_96_deepwell": 0.25,
+      "ansi_sbs_pcr_96": 0.15,
+      "tube_rack_15ml_24": 0.15
+    }
+  },
+  "tags": [
+    "auto_lab_loop",
+    "iiv",
+    "public_v0"
+  ],
+  "notes": "Primary scene for the university auto-lab-loop sim track."
+}

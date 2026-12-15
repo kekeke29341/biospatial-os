@@ -1,0 +1,25 @@
+{
+  "id": "vacuum_manifold_spe",
+  "name": "SPE vacuum manifold",
+  "category": "other",
+  "size_mm": {
+    "x": 400.0,
+    "y": 300.0,
+    "z": 250.0
+  },
+  "mass_kg": 12.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/vacuum_manifold_spe.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "prep_bench"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=prep_bench | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

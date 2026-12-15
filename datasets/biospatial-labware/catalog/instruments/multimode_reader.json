@@ -1,0 +1,25 @@
+{
+  "id": "multimode_reader",
+  "name": "Multimode plate reader",
+  "category": "plate_reader",
+  "size_mm": {
+    "x": 400.0,
+    "y": 480.0,
+    "z": 350.0
+  },
+  "mass_kg": 26.88,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/multimode_reader.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "shared_instruments"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=shared_instruments | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

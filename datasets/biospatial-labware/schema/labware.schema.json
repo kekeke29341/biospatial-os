@@ -1,0 +1,120 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biospatial.ai/schemas/labware.schema.json",
+  "title": "BioSpatial Labware Record",
+  "type": "object",
+  "required": ["id", "name", "category", "footprint", "size_mm", "mass_g", "optics", "assets"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z0-9][a-z0-9_.-]*$" },
+    "name": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "microplate", "deepwell", "pcr_plate", "tube_rack", "tip_rack",
+        "tube", "reservoir", "petri", "flask", "other"
+      ]
+    },
+    "standard": { "type": "string", "description": "e.g. ANSI/SLAS 1-2004" },
+    "footprint": {
+      "type": "string",
+      "enum": ["sbs", "half_sbs", "custom", "none"]
+    },
+    "size_mm": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "well_grid": {
+      "type": "object",
+      "properties": {
+        "rows": { "type": "integer" },
+        "cols": { "type": "integer" },
+        "pitch_mm": { "type": "number" },
+        "well_diameter_mm": { "type": "number" }
+      }
+    },
+    "mass_g": {
+      "type": "object",
+      "required": ["empty_min", "empty_max"],
+      "properties": {
+        "empty_min": { "type": "number" },
+        "empty_max": { "type": "number" },
+        "filled_min": { "type": "number" },
+        "filled_max": { "type": "number" }
+      }
+    },
+    "optics": {
+      "type": "object",
+      "required": ["transparency"],
+      "properties": {
+        "transparency": {
+          "type": "string",
+          "enum": ["opaque", "translucent", "transparent"]
+        },
+        "typical_color_rgba": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      }
+    },
+    "grasp": {
+      "type": "object",
+      "properties": {
+        "graspable": { "type": "boolean" },
+        "preferred": {
+          "type": "string",
+          "enum": ["long_side", "short_side", "skirt", "neck", "body"]
+        },
+        "min_finger_span_mm": { "type": "number" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["proxy_mesh"],
+      "properties": {
+        "proxy_mesh": { "type": "string" },
+        "collision_mesh": { "type": "string" },
+        "thumbnail": { "type": "string" }
+      }
+    },
+    "tags": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "notes": { "type": "string" },
+    "volumes": {
+      "type": "object",
+      "description": "Optional keep-out / keep-in volumes for movable labware (metres).",
+      "properties": {
+        "keep_out": {
+          "type": "array",
+          "items": { "$ref": "instrument.schema.json#/$defs/volume" }
+        },
+        "keep_in": {
+          "type": "array",
+          "items": { "$ref": "instrument.schema.json#/$defs/volume" }
+        }
+      },
+      "additionalProperties": false
+    },
+    "optional_downloads": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["url", "license", "role"],
+        "properties": {
+          "url": { "type": "string" },
+          "license": { "type": "string" },
+          "role": { "type": "string" },
+          "attribution": { "type": "string" }
+        }
+      }
+    }
+  }
+}

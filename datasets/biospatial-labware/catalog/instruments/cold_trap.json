@@ -1,0 +1,25 @@
+{
+  "id": "cold_trap",
+  "name": "Cold trap",
+  "category": "other",
+  "size_mm": {
+    "x": 300.0,
+    "y": 300.0,
+    "z": 500.0
+  },
+  "mass_kg": 18.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/cold_trap.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "support"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=support | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

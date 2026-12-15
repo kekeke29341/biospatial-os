@@ -1,0 +1,25 @@
+{
+  "id": "chemical_balance_top",
+  "name": "Top-loading balance",
+  "category": "balance",
+  "size_mm": {
+    "x": 200.0,
+    "y": 280.0,
+    "z": 120.0
+  },
+  "mass_kg": 2.6880000000000006,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/chemical_balance_top.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "prep_bench"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=prep_bench | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

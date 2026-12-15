@@ -1,0 +1,44 @@
+{
+  "id": "tube_rack_15ml_24",
+  "name": "24-place 15 mL conical tube rack (SBS footprint)",
+  "category": "tube_rack",
+  "footprint": "sbs",
+  "size_mm": {
+    "x": 127.76,
+    "y": 85.48,
+    "z": 60.0
+  },
+  "well_grid": {
+    "rows": 4,
+    "cols": 6,
+    "pitch_mm": 20.0,
+    "well_diameter_mm": 17.0
+  },
+  "mass_g": {
+    "empty_min": 80,
+    "empty_max": 120,
+    "filled_min": 200,
+    "filled_max": 500
+  },
+  "optics": {
+    "transparency": "opaque",
+    "typical_color_rgba": [
+      0.2,
+      0.45,
+      0.85,
+      1.0
+    ]
+  },
+  "grasp": {
+    "graspable": true,
+    "preferred": "long_side",
+    "min_finger_span_mm": 86
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/tube_rack_15ml_24.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "sbs"
+  ]
+}

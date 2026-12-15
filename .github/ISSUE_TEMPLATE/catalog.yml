@@ -1,0 +1,19 @@
+name: Labware catalog
+description: Add or correct a labware, instrument, or scene record.
+title: "[catalog] "
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+      description: SKU id, what is wrong, and the published dimension or source you used.
+    validations:
+      required: true
+  - type: textarea
+    id: mesh
+    attributes:
+      label: Geometry
+      description: Original parametric mesh, or a link whose license allows redistribution. Do not attach proprietary CAD.
+    validations:
+      required: false

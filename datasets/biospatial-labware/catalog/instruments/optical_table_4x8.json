@@ -1,0 +1,25 @@
+{
+  "id": "optical_table_4x8",
+  "name": "Optical table 4x8",
+  "category": "other",
+  "size_mm": {
+    "x": 2400.0,
+    "y": 1200.0,
+    "z": 800.0
+  },
+  "mass_kg": 921.5999999999999,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/optical_table_4x8.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "imaging"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=imaging | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

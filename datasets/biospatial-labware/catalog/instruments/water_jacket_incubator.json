@@ -1,0 +1,25 @@
+{
+  "id": "water_jacket_incubator",
+  "name": "Water-jacket incubator",
+  "category": "other",
+  "size_mm": {
+    "x": 700.0,
+    "y": 650.0,
+    "z": 900.0
+  },
+  "mass_kg": 163.79999999999998,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/water_jacket_incubator.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "cold_culture"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=cold_culture | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

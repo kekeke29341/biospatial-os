@@ -1,0 +1,25 @@
+name: Bug
+description: The demo, a bench, or a test failed.
+title: "[bug] "
+labels: []
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command
+      placeholder: python -m biospatial_os.app.run_demo --headless --no-claude
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Python version
+      placeholder: "3.12"
+    validations:
+      required: false

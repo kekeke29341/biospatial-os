@@ -1,0 +1,33 @@
+{
+  "id": "heat_block_dry",
+  "name": "Dry bath / heat block (tube block class)",
+  "category": "heat_block",
+  "size_mm": {
+    "x": 200,
+    "y": 280,
+    "z": 140
+  },
+  "mass_kg": 3.5,
+  "load_interfaces": [
+    {
+      "kind": "tube_block",
+      "accepts": [
+        "tube_15ml_conical",
+        "cryovial_2ml"
+      ],
+      "n_slots": 24
+    }
+  ],
+  "adjudication": {
+    "mode": "none",
+    "reference": "thermal_lid reserved for thermocycler; heat block is fixture in v0.2"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/heat_block_dry.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "prep_bench"
+  ],
+  "notes": "Sized near Eppendorf ThermoMixer C class (see Autolab Blender scale reference). | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

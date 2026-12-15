@@ -1,0 +1,25 @@
+{
+  "id": "plate_delidder",
+  "name": "Plate delidder",
+  "category": "other",
+  "size_mm": {
+    "x": 350.0,
+    "y": 400.0,
+    "z": 450.0
+  },
+  "mass_kg": 25.2,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/plate_delidder.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "automation"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=automation | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

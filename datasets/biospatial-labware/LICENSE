@@ -1,0 +1,18 @@
+This directory is part of BioSpatial and is covered by the repository
+license: PolyForm Noncommercial License 1.0.0 (see ../../LICENSE).
+
+Required Notice: Copyright 2026 BioSpatial. Non-commercial use, modification, and redistribution only, under the PolyForm Noncommercial License 1.0.0. Commercial use requires a separate license from the copyright holder. See ../../COMMERCIAL.md.
+
+---------------------------------------------------------------------------
+NOTES ON GEOMETRY
+
+All meshes under assets/proxies/ are ORIGINAL parametric reconstructions
+authored for this dataset from publicly documented ANSI/SLAS footprint
+dimensions and typical catalog ranges. They are not copies of proprietary
+CAD from instrument vendors.
+
+External open models (Opentrons community STL, Printables, etc.) may be
+linked from catalog entries as optional_downloads with their own licenses;
+those files are NOT redistributed in this package unless their license
+allows redistribution and they are explicitly vendored with attribution.
+Their license stays theirs. It does not relicense this catalog.

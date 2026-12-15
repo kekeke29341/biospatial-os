@@ -1,0 +1,6 @@
+{
+  "centrifuge_1": {"kind": "centrifuge"},
+  "incubator_1": {"kind": "incubator"},
+  "thermocycler_1": {"kind": "thermocycler"},
+  "reader_1": {"kind": "reader", "extinction": {"dye": 2.0}, "blank": 0.04}
+}

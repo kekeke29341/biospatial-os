@@ -1,0 +1,25 @@
+{
+  "id": "airflow_alarm_panel",
+  "name": "Airflow alarm panel",
+  "category": "other",
+  "size_mm": {
+    "x": 300.0,
+    "y": 150.0,
+    "z": 350.0
+  },
+  "mass_kg": 6.3,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/airflow_alarm_panel.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "bsc"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=bsc | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

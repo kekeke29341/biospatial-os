@@ -1,0 +1,36 @@
+{
+  "id": "mini_centrifuge",
+  "name": "Mini centrifuge (personal / prep-bench)",
+  "category": "centrifuge",
+  "size_mm": {
+    "x": 230,
+    "y": 230,
+    "z": 130
+  },
+  "mass_kg": 4.0,
+  "load_interfaces": [
+    {
+      "kind": "fixed_angle_rotor",
+      "accepts": [
+        "cryovial_2ml",
+        "tube_15ml_conical"
+      ],
+      "n_slots": 12,
+      "capture_radius_mm": 5.0,
+      "max_imbalance_g": 5.0
+    }
+  ],
+  "adjudication": {
+    "mode": "rotor_imbalance",
+    "reference": "docs/iiv-bench.md scaled for mini rotor; Eppendorf MiniSpin-class footprint"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/mini_centrifuge.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "prep_bench",
+    "iiv"
+  ],
+  "notes": "Smaller than microplate rotor centrifuge; sits on prep bench next to pipettes. | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

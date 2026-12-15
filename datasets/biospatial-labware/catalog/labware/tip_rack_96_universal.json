@@ -1,0 +1,45 @@
+{
+  "id": "tip_rack_96_universal",
+  "name": "96 pipette tip rack (SBS)",
+  "category": "tip_rack",
+  "footprint": "sbs",
+  "size_mm": {
+    "x": 127.76,
+    "y": 85.48,
+    "z": 60.0
+  },
+  "well_grid": {
+    "rows": 8,
+    "cols": 12,
+    "pitch_mm": 9.0,
+    "well_diameter_mm": 5.0
+  },
+  "mass_g": {
+    "empty_min": 50,
+    "empty_max": 90,
+    "filled_min": 70,
+    "filled_max": 140
+  },
+  "optics": {
+    "transparency": "opaque",
+    "typical_color_rgba": [
+      0.95,
+      0.85,
+      0.3,
+      1.0
+    ]
+  },
+  "grasp": {
+    "graspable": true,
+    "preferred": "long_side",
+    "min_finger_span_mm": 86
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/tip_rack_96.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "liquid_handler",
+    "sbs"
+  ]
+}

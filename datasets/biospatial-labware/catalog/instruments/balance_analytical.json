@@ -1,0 +1,33 @@
+{
+  "id": "balance_analytical",
+  "name": "Analytical balance (bench)",
+  "category": "balance",
+  "size_mm": {
+    "x": 220,
+    "y": 320,
+    "z": 160
+  },
+  "mass_kg": 6.0,
+  "load_interfaces": [
+    {
+      "kind": "weigh_pan",
+      "accepts": [
+        "*"
+      ],
+      "n_slots": 1,
+      "capture_radius_mm": 40.0
+    }
+  ],
+  "adjudication": {
+    "mode": "none",
+    "reference": "mass read for B9 / refuse policies"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/balance_analytical.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "metrology"
+  ],
+  "notes": " | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

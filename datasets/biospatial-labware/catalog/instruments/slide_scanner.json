@@ -1,0 +1,25 @@
+{
+  "id": "slide_scanner",
+  "name": "Slide scanner class",
+  "category": "other",
+  "size_mm": {
+    "x": 550.0,
+    "y": 600.0,
+    "z": 500.0
+  },
+  "mass_kg": 66.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/slide_scanner.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "imaging"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=imaging | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

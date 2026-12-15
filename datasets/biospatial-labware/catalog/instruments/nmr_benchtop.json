@@ -1,0 +1,25 @@
+{
+  "id": "nmr_benchtop",
+  "name": "Benchtop NMR",
+  "category": "other",
+  "size_mm": {
+    "x": 700.0,
+    "y": 700.0,
+    "z": 900.0
+  },
+  "mass_kg": 176.39999999999998,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/nmr_benchtop.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "shared_instruments"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=shared_instruments | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

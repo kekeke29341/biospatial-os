@@ -1,0 +1,25 @@
+{
+  "id": "chemical_cabinet",
+  "name": "Flammable chemical cabinet 30 gal",
+  "category": "other",
+  "size_mm": {
+    "x": 1090.0,
+    "y": 460.0,
+    "z": 1120.0
+  },
+  "mass_kg": 224.62720000000007,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/chemical_cabinet.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "storage"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=storage | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

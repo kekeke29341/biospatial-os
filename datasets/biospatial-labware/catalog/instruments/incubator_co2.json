@@ -1,0 +1,25 @@
+{
+  "id": "incubator_co2",
+  "name": "CO2 incubator (benchtop stack class)",
+  "category": "incubator",
+  "size_mm": {
+    "x": 570.0,
+    "y": 510.0,
+    "z": 910.0
+  },
+  "mass_kg": 105.81479999999999,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/incubator_co2.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "cold_culture"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=cold_culture | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

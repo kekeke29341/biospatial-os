@@ -1,0 +1,25 @@
+{
+  "id": "kimwipe_dispenser",
+  "name": "Kimwipe dispenser",
+  "category": "other",
+  "size_mm": {
+    "x": 250.0,
+    "y": 200.0,
+    "z": 300.0
+  },
+  "mass_kg": 6.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/kimwipe_dispenser.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "prep_bench"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=prep_bench | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "electrophys_amp_rack",
+  "name": "Electrophys amp rack",
+  "category": "other",
+  "size_mm": {
+    "x": 600.0,
+    "y": 500.0,
+    "z": 1400.0
+  },
+  "mass_kg": 168.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/electrophys_amp_rack.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "imaging"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=imaging | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

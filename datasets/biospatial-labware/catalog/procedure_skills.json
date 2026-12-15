@@ -1,0 +1,63 @@
+{
+  "version": "0.1.scientist-loop",
+  "updated": "2026-11-11",
+  "lab_archetype": "university_wetlab_shared_centrifuge",
+  "skills": [
+    {
+      "id": "tidy_bench",
+      "name": "Return loose labware to home poses",
+      "instruments": [],
+      "labware": ["well_plate", "tube_rack", "tip_rack"],
+      "arm_primitives": ["pick", "place", "home"],
+      "success": {"pose_xy_m": 0.03, "completion": 0.9},
+      "notes": "Life-scientist end-of-step: clear active deck before spin."
+    },
+    {
+      "id": "centrifuge_load_balanced",
+      "name": "Load microplates into swing buckets with counterweights",
+      "instruments": ["centrifuge_benchtop_4bucket"],
+      "labware": ["well_plate"],
+      "arm_primitives": ["pick", "place", "move"],
+      "gates": ["imbalance_g", "seat_ok"],
+      "refuse_if": "cannot_balance_within_spec",
+      "success": {"imbalance_g_max": 30.0, "seat_rate": 0.9}
+    },
+    {
+      "id": "centrifuge_run_adjudicate",
+      "name": "Spin only if instrument_ok; else defer batch",
+      "instruments": ["centrifuge_benchtop_4bucket"],
+      "arm_primitives": [],
+      "gates": ["G1_rotor", "instrument_ok"],
+      "planner_outcomes": ["spin", "rebalance", "defer_next_batch"]
+    },
+    {
+      "id": "unload_and_restock",
+      "name": "Unload buckets; restock plates to hotel/storage",
+      "instruments": ["centrifuge_benchtop_4bucket", "plate_hotel"],
+      "labware": ["well_plate"],
+      "arm_primitives": ["pick", "place", "home"],
+      "success": {"homes_occupied": true}
+    },
+    {
+      "id": "pcr_deck_prep",
+      "name": "Stage tip rack, PCR plate, reagents for thermocycler",
+      "instruments": ["thermocycler_96"],
+      "labware": ["tip_rack", "well_plate", "tube_rack"],
+      "arm_primitives": ["pick", "place"],
+      "success": {"deck_complete": true}
+    },
+    {
+      "id": "autonomous_next_batch",
+      "name": "From audit result, emit next TaskGraph",
+      "inputs": ["gate_json", "remaining_plates", "rotor_spec"],
+      "outputs": ["task_graph", "rationale"],
+      "policies": ["mass_balanced_refuse", "geom_balanced"]
+    }
+  ],
+  "survey_refs": [
+    "docs/university-lab-loop.md",
+    "docs/mujoco-integration.md",
+    "docs/virtual-lab-from-references.md",
+    "datasets/biospatial-labware/catalog/equipment_registry.json"
+  ]
+}

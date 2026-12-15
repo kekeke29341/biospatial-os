@@ -1,0 +1,38 @@
+{
+  "id": "reservoir_12_column",
+  "name": "12-column reagent reservoir (SBS)",
+  "category": "reservoir",
+  "footprint": "sbs",
+  "size_mm": {
+    "x": 127.76,
+    "y": 85.48,
+    "z": 40.0
+  },
+  "mass_g": {
+    "empty_min": 40,
+    "empty_max": 70,
+    "filled_min": 80,
+    "filled_max": 250
+  },
+  "optics": {
+    "transparency": "translucent",
+    "typical_color_rgba": [
+      0.85,
+      0.87,
+      0.9,
+      0.55
+    ]
+  },
+  "grasp": {
+    "graspable": true,
+    "preferred": "long_side",
+    "min_finger_span_mm": 86
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/reservoir_12_column.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "sbs"
+  ]
+}

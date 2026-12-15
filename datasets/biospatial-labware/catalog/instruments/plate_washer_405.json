@@ -1,0 +1,25 @@
+{
+  "id": "plate_washer_405",
+  "name": "Microplate washer (405-class)",
+  "category": "other",
+  "size_mm": {
+    "x": 360.0,
+    "y": 430.0,
+    "z": 250.0
+  },
+  "mass_kg": 15.479999999999999,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/plate_washer_405.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "shared_instruments"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=shared_instruments | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

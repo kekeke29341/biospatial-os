@@ -1,0 +1,70 @@
+{
+  "id": "univ_wetlab_room_v1",
+  "name": "University wet lab — full room v1",
+  "setting": "university_wet_lab",
+  "bench_m": {
+    "width": 2.4,
+    "depth": 0.9,
+    "height": 0.3
+  },
+  "slots": [
+    {
+      "slot_id": "prep_nest",
+      "role": "home_nest",
+      "xy_m": [1.5, 1.3],
+      "accepts": ["ansi_sbs_96_shallow", "tip_rack_96_universal", "tube_rack_15ml_24"]
+    },
+    {
+      "slot_id": "centrifuge",
+      "role": "instrument",
+      "xy_m": [4.2, 1.4],
+      "fixed_asset": "centrifuge_benchtop_4bucket",
+      "accepts": ["ansi_sbs_96_shallow", "ansi_sbs_96_deepwell"]
+    },
+    {
+      "slot_id": "thermocycler",
+      "role": "instrument",
+      "xy_m": [4.6, 1.5],
+      "fixed_asset": "thermocycler_96",
+      "accepts": ["ansi_sbs_pcr_96"]
+    },
+    {
+      "slot_id": "plate_reader",
+      "role": "instrument",
+      "xy_m": [5.0, 1.4],
+      "fixed_asset": "plate_reader_epoch",
+      "accepts": ["ansi_sbs_96_shallow"]
+    },
+    {
+      "slot_id": "liquid_handler",
+      "role": "instrument",
+      "xy_m": [1.8, 3.6],
+      "fixed_asset": "liquid_handler_ot2",
+      "accepts": ["*"]
+    },
+    {
+      "slot_id": "bsc",
+      "role": "instrument",
+      "xy_m": [5.2, 3.6],
+      "fixed_asset": "biosafety_cabinet_4ft",
+      "accepts": ["*"]
+    },
+    {
+      "slot_id": "clutter_zone",
+      "role": "spawn",
+      "xy_m": [1.6, 1.4],
+      "accepts": ["*"]
+    }
+  ],
+  "spawn_distributions": {
+    "n_clutter": {"min": 3, "max": 6},
+    "labware_weights": {
+      "ansi_sbs_96_shallow": 0.4,
+      "tip_rack_96_universal": 0.25,
+      "tube_rack_15ml_24": 0.2,
+      "ansi_sbs_pcr_96": 0.15
+    }
+  },
+  "tags": ["full_room", "night_build", "university_wet_lab"],
+  "notes": "Driven by equipment_registry room zones. Built by overnight_lab_build.py."
+}

@@ -1,0 +1,33 @@
+{
+  "id": "thermocycler_96",
+  "name": "96-well thermocycler",
+  "category": "thermocycler",
+  "size_mm": {
+    "x": 280,
+    "y": 350,
+    "z": 220
+  },
+  "mass_kg": 12.0,
+  "load_interfaces": [
+    {
+      "kind": "block",
+      "accepts": [
+        "ansi_sbs_pcr_96"
+      ],
+      "n_slots": 1,
+      "capture_radius_mm": 6.0
+    }
+  ],
+  "adjudication": {
+    "mode": "thermal_lid",
+    "reference": "lid closed + plate seated"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/thermocycler_96.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "pcr"
+  ],
+  "notes": " | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "prep_bench",
+  "name": "Prep bench deck (centrifuge station cell)",
+  "category": "other",
+  "size_mm": {
+    "x": 1100.0,
+    "y": 800.0,
+    "z": 40.0
+  },
+  "mass_kg": 45.0,
+  "load_interfaces": [
+    {
+      "kind": "deck_surface",
+      "accepts": [
+        "ansi_sbs_96_shallow",
+        "ansi_sbs_96_deepwell",
+        "tip_rack_96_universal",
+        "tube_rack_15ml_24"
+      ],
+      "n_slots": 1
+    }
+  ],
+  "adjudication": {
+    "mode": "none",
+    "reference": "WP6 station-cell deck keep-out / workspace keep-in"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/sample_receipt_bench.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "station_cell",
+    "prep_bench"
+  ],
+  "volumes": {
+    "keep_out": [
+      {
+        "id": "deck_solid",
+        "shape": "box",
+        "frame": "instrument",
+        "center_m": [0.0, 0.0, 0.0],
+        "half_extents_m": [0.55, 0.40, 0.02]
+      }
+    ],
+    "keep_in": [
+      {
+        "id": "deck_workspace",
+        "shape": "box",
+        "frame": "instrument",
+        "center_m": [0.0, -0.12, 0.08],
+        "half_extents_m": [0.40, 0.22, 0.06]
+      }
+    ]
+  },
+  "notes": "Fixed prep deck under the Franka in the WP6 MuJoCo station cell. keep-out = solid top; keep-in = placement workspace above the deck."
+}

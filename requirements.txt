@@ -1,0 +1,14 @@
+# BioSpatial OS — MVP dependencies (Python 3.13 recommended; see scripts/setup.sh)
+pybullet>=3.2.6
+numpy>=1.26
+imageio>=2.34
+imageio-ffmpeg>=0.4.9
+pillow>=10.0
+# Optional: enables Claude-powered protocol parsing. Without a key, a rule-based
+# fallback parser is used, so the demo still runs offline.
+anthropic>=0.39
+# Dev
+pytest>=8.0
+# MuJoCo 4 / Studio — instrument adjudication + viewer (prefer WSL on this PC;
+# Windows Smart App Control may block the wheel DLLs in native venvs).
+# mujoco>=4.0

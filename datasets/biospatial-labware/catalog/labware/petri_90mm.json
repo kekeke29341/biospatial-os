@@ -1,0 +1,38 @@
+{
+  "id": "petri_90mm",
+  "name": "Petri dish 90 mm",
+  "category": "petri",
+  "footprint": "none",
+  "size_mm": {
+    "x": 90.0,
+    "y": 90.0,
+    "z": 15.0
+  },
+  "mass_g": {
+    "empty_min": 12,
+    "empty_max": 20,
+    "filled_min": 20,
+    "filled_max": 45
+  },
+  "optics": {
+    "transparency": "transparent",
+    "typical_color_rgba": [
+      0.9,
+      0.9,
+      0.92,
+      0.35
+    ]
+  },
+  "grasp": {
+    "graspable": true,
+    "preferred": "body",
+    "min_finger_span_mm": 92
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/petri_90mm.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "microbiology"
+  ]
+}

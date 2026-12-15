@@ -1,0 +1,25 @@
+{
+  "id": "lab_office_desk",
+  "name": "Lab write-up desk",
+  "category": "other",
+  "size_mm": {
+    "x": 1400.0,
+    "y": 700.0,
+    "z": 750.0
+  },
+  "mass_kg": 293.99999999999994,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/lab_office_desk.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "storage"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=storage | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

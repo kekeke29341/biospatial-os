@@ -1,0 +1,33 @@
+# Virtualenv and Python
+.venv/
+.venv-isaac/
+.venv-mujoco-wsl/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Secrets and local env
+.env
+.env.*
+
+# Local tooling and notes
+.claude/
+docs/local/
+
+# MuJoCo logs and run artifacts
+MUJOCO_LOG.TXT
+audit*.jsonl
+*.mp4
+experiments/results/
+artifacts/
+experiments/_debug_*
+third_party/mujoco_menagerie/
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/

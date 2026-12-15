@@ -1,0 +1,25 @@
+{
+  "id": "laser_safety_curtain",
+  "name": "Laser safety curtain",
+  "category": "other",
+  "size_mm": {
+    "x": 1500.0,
+    "y": 100.0,
+    "z": 2200.0
+  },
+  "mass_kg": 132.00000000000003,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/laser_safety_curtain.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "imaging"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=imaging | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

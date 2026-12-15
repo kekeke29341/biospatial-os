@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: If you use this dataset, please cite it.
+title: "BioSpatial Labware Dataset"
+version: 0.1.0
+date-released: "2026-11-10"
+license: "other"
+license-url: "https://polyformproject.org/licenses/noncommercial/1.0.0/"
+authors:
+  - name: "BioSpatial"
+abstract: >
+  Open parametric catalog of SBS/SLAS labware proxies, bio instruments with
+  physics-adjudication hooks, and university wet-lab scene templates for
+  Physical AI simulation and dataset generation.
+repository-code: "https://github.com/kekeke29341/biospatial-os"

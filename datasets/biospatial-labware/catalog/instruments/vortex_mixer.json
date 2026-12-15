@@ -1,0 +1,24 @@
+{
+  "id": "vortex_mixer",
+  "name": "Benchtop vortex mixer",
+  "category": "vortex",
+  "size_mm": {
+    "x": 140,
+    "y": 160,
+    "z": 130
+  },
+  "mass_kg": 2.5,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "visual/fixture only in v0.2"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/vortex_mixer.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "prep_bench"
+  ],
+  "notes": "Representative footprint from common lab vortexers; geometry is a visual proxy. | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

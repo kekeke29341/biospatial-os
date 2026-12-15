@@ -1,0 +1,38 @@
+{
+  "id": "cryovial_2ml",
+  "name": "2 mL cryovial",
+  "category": "tube",
+  "footprint": "none",
+  "size_mm": {
+    "x": 12.0,
+    "y": 12.0,
+    "z": 48.0
+  },
+  "mass_g": {
+    "empty_min": 2,
+    "empty_max": 4,
+    "filled_min": 3,
+    "filled_max": 6
+  },
+  "optics": {
+    "transparency": "opaque",
+    "typical_color_rgba": [
+      0.92,
+      0.92,
+      0.94,
+      1.0
+    ]
+  },
+  "grasp": {
+    "graspable": true,
+    "preferred": "body",
+    "min_finger_span_mm": 13
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/cryovial_2ml.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "cold_storage"
+  ]
+}

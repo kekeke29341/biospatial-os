@@ -1,0 +1,25 @@
+{
+  "id": "co2_incubator_stack",
+  "name": "Stacked CO2 incubator",
+  "category": "incubator",
+  "size_mm": {
+    "x": 700.0,
+    "y": 700.0,
+    "z": 1600.0
+  },
+  "mass_kg": 313.59999999999997,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/co2_incubator_stack.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "cold_culture"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=cold_culture | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

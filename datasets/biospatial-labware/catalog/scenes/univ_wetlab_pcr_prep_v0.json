@@ -1,0 +1,74 @@
+{
+  "id": "univ_wetlab_pcr_prep_v0",
+  "name": "University wet lab \u2014 PCR prep bench",
+  "setting": "university_wet_lab",
+  "bench_m": {
+    "width": 0.9,
+    "depth": 0.7,
+    "height": 0.3
+  },
+  "slots": [
+    {
+      "slot_id": "thermocycler",
+      "role": "instrument",
+      "xy_m": [
+        0.55,
+        0.0
+      ],
+      "fixed_asset": "thermocycler_96",
+      "accepts": [
+        "ansi_sbs_pcr_96"
+      ]
+    },
+    {
+      "slot_id": "tips",
+      "role": "home_nest",
+      "xy_m": [
+        0.3,
+        -0.15
+      ],
+      "accepts": [
+        "tip_rack_96_universal"
+      ]
+    },
+    {
+      "slot_id": "reservoir",
+      "role": "home_nest",
+      "xy_m": [
+        0.3,
+        0.15
+      ],
+      "accepts": [
+        "reservoir_12_column"
+      ]
+    },
+    {
+      "slot_id": "plate_deck",
+      "role": "spawn",
+      "xy_m": [
+        0.4,
+        0.0
+      ],
+      "accepts": [
+        "ansi_sbs_pcr_96",
+        "ansi_sbs_96_shallow"
+      ]
+    }
+  ],
+  "spawn_distributions": {
+    "n_clutter": {
+      "min": 1,
+      "max": 3
+    },
+    "labware_weights": {
+      "ansi_sbs_pcr_96": 0.5,
+      "tip_rack_96_universal": 0.3,
+      "reservoir_12_column": 0.2
+    }
+  },
+  "tags": [
+    "auto_lab_loop",
+    "pcr",
+    "public_v0"
+  ]
+}

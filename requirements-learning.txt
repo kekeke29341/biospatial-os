@@ -1,0 +1,5 @@
+# Optional stack for Track CL1 (continuous learning).
+# Install into the main venv; Isaac PhysX adjudication still uses `.venv-isaac`.
+gymnasium>=0.29
+stable-baselines3>=2.3
+torch>=2.2

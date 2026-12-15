@@ -1,0 +1,25 @@
+{
+  "id": "bsc_uv_lamp_unit",
+  "name": "BSC UV lamp unit",
+  "category": "other",
+  "size_mm": {
+    "x": 400.0,
+    "y": 200.0,
+    "z": 150.0
+  },
+  "mass_kg": 4.800000000000001,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/bsc_uv_lamp_unit.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "bsc"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=bsc | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

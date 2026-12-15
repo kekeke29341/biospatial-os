@@ -1,0 +1,293 @@
+{
+  "schema": "biospatial.p0_sim_pairs.v1",
+  "generated": "2026-11-12T06:28:34.585392+00:00",
+  "n_pairs": 24,
+  "provisional": true,
+  "note": "NOT a substitute for real D405 P0. Use only if hardware delayed; label as provisional in P1.",
+  "rows": [
+    {
+      "seed": 100,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0100_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0100_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0100_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0100_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 101,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0101_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0101_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0101_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0101_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 102,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0102_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0102_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0102_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0102_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 103,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0103_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0103_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0103_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0103_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 104,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0104_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0104_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0104_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0104_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 105,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0105_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0105_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0105_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0105_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 106,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0106_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0106_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0106_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0106_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 107,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0107_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0107_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0107_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0107_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 108,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0108_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0108_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0108_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0108_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 109,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0109_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0109_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0109_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0109_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 110,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0110_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0110_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0110_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0110_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 111,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0111_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0111_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0111_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0111_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 112,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0112_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0112_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0112_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0112_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 113,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0113_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0113_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0113_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0113_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 114,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0114_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0114_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0114_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0114_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 115,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0115_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0115_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0115_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0115_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 116,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0116_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0116_mask_well_plate.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0116_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 117,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0117_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0117_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0117_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0117_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 118,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0118_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0118_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0118_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 119,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0119_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0119_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0119_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 120,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0120_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0120_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0120_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0120_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 121,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0121_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0121_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0121_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0121_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 122,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0122_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0122_mask_well_plate.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0122_mask_centrifuge.png"
+      }
+    },
+    {
+      "seed": 123,
+      "rgb": "datasets/p0_capture/sim_provisional/pair_0123_rgb.png",
+      "source": "sim_provisional",
+      "camera": "top_down_synthetic",
+      "pair_kind": "translucent_well_plate_vs_opaque_tube_rack",
+      "masks": {
+        "well_plate": "datasets/p0_capture/sim_provisional/pair_0123_mask_well_plate.png",
+        "tube_rack": "datasets/p0_capture/sim_provisional/pair_0123_mask_tube_rack.png",
+        "centrifuge": "datasets/p0_capture/sim_provisional/pair_0123_mask_centrifuge.png"
+      }
+    }
+  ]
+}

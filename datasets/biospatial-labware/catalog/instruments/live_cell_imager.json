@@ -1,0 +1,25 @@
+{
+  "id": "live_cell_imager",
+  "name": "Live-cell imager",
+  "category": "other",
+  "size_mm": {
+    "x": 700.0,
+    "y": 650.0,
+    "z": 800.0
+  },
+  "mass_kg": 145.6,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/live_cell_imager.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "imaging"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=imaging | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

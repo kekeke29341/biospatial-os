@@ -1,0 +1,25 @@
+{
+  "id": "mass_spec_benchtop",
+  "name": "Benchtop mass spectrometer",
+  "category": "other",
+  "size_mm": {
+    "x": 700.0,
+    "y": 800.0,
+    "z": 750.0
+  },
+  "mass_kg": 167.99999999999997,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/mass_spec_benchtop.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "shared_instruments"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=shared_instruments | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

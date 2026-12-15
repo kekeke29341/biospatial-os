@@ -1,0 +1,25 @@
+{
+  "id": "sample_receipt_bench",
+  "name": "Sample receipt bench",
+  "category": "other",
+  "size_mm": {
+    "x": 1500.0,
+    "y": 700.0,
+    "z": 900.0
+  },
+  "mass_kg": 377.99999999999994,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/sample_receipt_bench.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "prep_bench"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=prep_bench | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

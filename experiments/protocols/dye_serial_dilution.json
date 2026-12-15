@@ -1,0 +1,33 @@
+{
+  "name": "Two-fold dye serial dilution, spin, incubate, read",
+  "labware": {
+    "res": {"type": "reservoir_12"},
+    "plate": {"type": "plate_96"},
+    "balance": {"type": "plate_96", "mass_g": 49.0}
+  },
+  "initial": [
+    {"well": "res/A1", "contents": "buffer", "volume_ul": 5000},
+    {"well": "res/A2", "contents": "dye", "volume_ul": 1000}
+  ],
+  "tips": {"p200": 24},
+  "steps": [
+    {"id": "buffer", "kind": "transfer", "source": "res/A1",
+     "dest": ["plate/A2:A8", "plate/A12"], "volume_ul": 100, "new_tip": "once"},
+    {"id": "stock", "kind": "transfer", "source": "res/A2",
+     "dest": "plate/A1", "volume_ul": 200},
+    {"id": "dilute", "kind": "transfer", "source": "plate/A1:A7",
+     "dest": "plate/A2:A8", "volume_ul": 100, "mix_cycles": 3},
+    {"id": "spin", "kind": "centrifuge", "labware": ["plate", "balance"],
+     "rpm": 1000, "duration_s": 60, "max_overrun_s": 120},
+    {"id": "incubate", "kind": "incubate", "labware": "plate",
+     "temperature_c": 37, "duration_s": 600, "max_delay_s": 300, "max_overrun_s": 60},
+    {"id": "od", "kind": "read", "labware": "plate", "wavelength_nm": 600,
+     "max_delay_s": 300}
+  ],
+  "acceptance": [
+    {"read": "od", "check": "blank_max", "wells": "A12", "max": 0.1},
+    {"read": "od", "check": "monotonic", "wells": "A1:A8", "direction": "decreasing"},
+    {"read": "od", "check": "dilution_factor", "wells": "A1:A8", "blank": "A12",
+     "expected": 2.0, "tolerance": 0.05}
+  ]
+}

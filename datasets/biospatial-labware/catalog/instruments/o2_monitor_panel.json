@@ -1,0 +1,25 @@
+{
+  "id": "o2_monitor_panel",
+  "name": "O2 monitor panel",
+  "category": "other",
+  "size_mm": {
+    "x": 300.0,
+    "y": 150.0,
+    "z": 400.0
+  },
+  "mass_kg": 7.199999999999999,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/o2_monitor_panel.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "bsc"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=bsc | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

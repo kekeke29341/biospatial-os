@@ -1,0 +1,25 @@
+{
+  "id": "reagent_chiller_deck",
+  "name": "Reagent chiller deck",
+  "category": "other",
+  "size_mm": {
+    "x": 450.0,
+    "y": 400.0,
+    "z": 250.0
+  },
+  "mass_kg": 18.000000000000004,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/reagent_chiller_deck.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "automation"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=automation | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

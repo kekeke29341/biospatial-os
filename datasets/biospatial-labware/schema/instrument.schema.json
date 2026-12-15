@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://biospatial.ai/schemas/instrument.schema.json",
+  "title": "BioSpatial Lab Instrument Record",
+  "type": "object",
+  "required": ["id", "name", "category", "size_mm", "assets", "adjudication"],
+  "properties": {
+    "id": { "type": "string" },
+    "name": { "type": "string" },
+    "category": {
+      "type": "string",
+      "enum": [
+        "centrifuge", "shaker", "thermocycler", "incubator", "balance",
+        "pipette", "liquid_handler", "fridge", "vortex", "heat_block",
+        "plate_reader", "other"
+      ]
+    },
+    "size_mm": {
+      "type": "object",
+      "required": ["x", "y", "z"],
+      "properties": {
+        "x": { "type": "number" },
+        "y": { "type": "number" },
+        "z": { "type": "number" }
+      }
+    },
+    "mass_kg": { "type": "number" },
+    "load_interfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["kind", "accepts"],
+        "properties": {
+          "kind": { "type": "string" },
+          "accepts": { "type": "array", "items": { "type": "string" } },
+          "n_slots": { "type": "integer" },
+          "capture_radius_mm": { "type": "number" },
+          "max_imbalance_g": { "type": "number" }
+        }
+      }
+    },
+    "adjudication": {
+      "type": "object",
+      "description": "How physics scores a load after pose success",
+      "properties": {
+        "mode": {
+          "type": "string",
+          "enum": ["rotor_imbalance", "press_fit", "thermal_lid", "none"]
+        },
+        "reference": { "type": "string" }
+      }
+    },
+    "assets": {
+      "type": "object",
+      "required": ["proxy_mesh"],
+      "properties": {
+        "proxy_mesh": { "type": "string" },
+        "mujoco_xml": { "type": "string" }
+      }
+    },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" },
+    "volumes": {
+      "type": "object",
+      "description": "Station-cell keep-out / keep-in volumes (metres). Keep-in carves access corridors out of keep-out.",
+      "properties": {
+        "keep_out": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/volume" }
+        },
+        "keep_in": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/volume" }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "$defs": {
+    "volume": {
+      "type": "object",
+      "required": ["id", "shape", "frame", "center_m"],
+      "properties": {
+        "id": { "type": "string" },
+        "shape": { "type": "string", "enum": ["box", "cylinder"] },
+        "frame": {
+          "type": "string",
+          "description": "Instrument-local frame id, or 'world' for station world.",
+          "default": "instrument"
+        },
+        "center_m": {
+          "type": "array",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "half_extents_m": {
+          "type": "array",
+          "description": "Box half-sizes (x,y,z).",
+          "items": { "type": "number" },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "radius_m": { "type": "number", "description": "Cylinder radius." },
+        "half_height_m": { "type": "number", "description": "Cylinder half-height along +z." }
+      },
+      "additionalProperties": false
+    }
+  }
+}

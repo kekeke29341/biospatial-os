@@ -1,0 +1,25 @@
+{
+  "id": "cryo_storage_rack",
+  "name": "Cryovial storage rack cabinet",
+  "category": "fridge",
+  "size_mm": {
+    "x": 600.0,
+    "y": 550.0,
+    "z": 1800.0
+  },
+  "mass_kg": 237.60000000000002,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/cryo_storage_rack.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "cold_culture"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=cold_culture | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

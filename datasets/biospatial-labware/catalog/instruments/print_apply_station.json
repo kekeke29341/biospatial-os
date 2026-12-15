@@ -1,0 +1,25 @@
+{
+  "id": "print_apply_station",
+  "name": "Print-and-apply station",
+  "category": "other",
+  "size_mm": {
+    "x": 500.0,
+    "y": 450.0,
+    "z": 700.0
+  },
+  "mass_kg": 63.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/print_apply_station.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "automation"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=automation | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

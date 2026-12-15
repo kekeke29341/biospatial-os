@@ -1,0 +1,25 @@
+{
+  "id": "clean_booth",
+  "name": "Softwall clean booth",
+  "category": "other",
+  "size_mm": {
+    "x": 1500.0,
+    "y": 1500.0,
+    "z": 2200.0
+  },
+  "mass_kg": 1980.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/clean_booth.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "bsc"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=bsc | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

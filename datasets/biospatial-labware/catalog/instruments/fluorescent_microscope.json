@@ -1,0 +1,25 @@
+{
+  "id": "fluorescent_microscope",
+  "name": "Upright fluorescence microscope",
+  "category": "other",
+  "size_mm": {
+    "x": 400.0,
+    "y": 500.0,
+    "z": 650.0
+  },
+  "mass_kg": 52.0,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/fluorescent_microscope.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "imaging"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=imaging | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

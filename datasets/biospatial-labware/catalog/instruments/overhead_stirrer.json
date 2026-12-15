@@ -1,0 +1,25 @@
+{
+  "id": "overhead_stirrer",
+  "name": "Overhead stirrer",
+  "category": "other",
+  "size_mm": {
+    "x": 250.0,
+    "y": 250.0,
+    "z": 550.0
+  },
+  "mass_kg": 13.750000000000002,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/overhead_stirrer.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "prep_bench"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=prep_bench | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

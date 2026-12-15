@@ -1,0 +1,22 @@
+{
+  "source": "experiments/mujoco_pipette_pf5.py (fit split only)",
+  "geometry": "nominal, NOT caliper-measured",
+  "generated": "2026-11-14T05:09:03.011303+00:00",
+  "mounts": {
+    "stiff": {
+      "lateral_max_mm": 0.75,
+      "tilt_max_deg": 8.0,
+      "fit_agree": 0.9107142857142857,
+      "weld_solref": 0.01,
+      "note": "tilt response non-monotonic above 8 deg (likely ring-contact artefact)"
+    },
+    "compliant": {
+      "lateral_max_mm": 2.25,
+      "tilt_max_deg": 12.5,
+      "fit_agree": 0.9523809523809523,
+      "weld_solref": 0.04,
+      "note": "tilt limit not found within sweep; capped at tested 12.5 deg"
+    }
+  },
+  "tilt_tested_max_deg": 12.5
+}

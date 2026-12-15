@@ -1,0 +1,25 @@
+{
+  "id": "microplate_hotel_cold",
+  "name": "Cooled plate hotel",
+  "category": "fridge",
+  "size_mm": {
+    "x": 450.0,
+    "y": 550.0,
+    "z": 1100.0
+  },
+  "mass_kg": 108.90000000000002,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/microplate_hotel_cold.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "automation"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=automation | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

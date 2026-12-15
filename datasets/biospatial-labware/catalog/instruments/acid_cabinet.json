@@ -1,0 +1,25 @@
+{
+  "id": "acid_cabinet",
+  "name": "Acid storage cabinet",
+  "category": "other",
+  "size_mm": {
+    "x": 900.0,
+    "y": 500.0,
+    "z": 1100.0
+  },
+  "mass_kg": 198.00000000000003,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/acid_cabinet.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "storage"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=storage | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "bottle_top_dispenser_stand",
+  "name": "Bottle-top dispenser stand",
+  "category": "other",
+  "size_mm": {
+    "x": 200.0,
+    "y": 200.0,
+    "z": 450.0
+  },
+  "mass_kg": 7.200000000000002,
+  "load_interfaces": [],
+  "adjudication": {
+    "mode": "none",
+    "reference": "night-build fixture"
+  },
+  "assets": {
+    "proxy_mesh": "assets/proxies/bottle_top_dispenser_stand.obj"
+  },
+  "tags": [
+    "university_wet_lab",
+    "night_build",
+    "prep_bench"
+  ],
+  "notes": "Night-build proxy from equipment_registry; zone=prep_bench | mesh_lod=0 | mesh_lod=1 | mesh_lod=2 | mesh_lod=3 | mesh_lod=4 | mesh_lod=5"
+}
