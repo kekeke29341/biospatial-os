@@ -1,6 +1,11 @@
 """Smoke: every family classifies and spawns without crashing."""
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("pybullet")
+
+
 from biospatial_os.config import LabwareSpec
 from biospatial_os.sim.instrument_detail import INTERACTION, classify, spawn_detailed_instrument
 

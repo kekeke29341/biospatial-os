@@ -74,8 +74,22 @@ def read_recording(path: str | Path) -> list[dict]:
     return records
 
 
-def replay_recording(path: str | Path, bus: MessageBus, *, publisher_id: str = "replay") -> int:
-    """Publish recorded messages on ``bus`` with their original timestamps."""
+def replay_recording(
+    path: str | Path,
+    bus: MessageBus,
+    *,
+    publisher_id: str = "replay",
+    spin: bool = True,
+) -> int:
+    """Publish recorded messages on ``bus`` with their original timestamps.
+
+    When ``spin`` is true (the default), ``bus.spin_until_idle()`` runs after
+    each publish so callback subscribers whose history is smaller than the
+    recording do not silently lose messages to queue overflow.  Pull-only
+    subscribers (no callback) must either pass ``spin=False`` and drain with
+    ``take()`` or request a ``QoSProfile(history=...)`` at least as large as
+    the number of replayed messages on the topic.
+    """
     records = read_recording(path)
     publishers = {}
     count = 0
@@ -88,5 +102,7 @@ def replay_recording(path: str | Path, bus: MessageBus, *, publisher_id: str = "
                 publisher_id=publisher_id,
             )
         publishers[topic].publish(record["payload"], stamp_ns=int(record["stamp_ns"]))
+        if spin:
+            bus.spin_until_idle()
         count += 1
     return count

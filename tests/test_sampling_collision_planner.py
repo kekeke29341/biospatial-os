@@ -1,6 +1,11 @@
 """Unit tests for E3' SamplingCollisionPlanner + registry (no long benches)."""
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("pybullet")
+
+
 import pybullet as p
 import pytest
 

@@ -8,8 +8,10 @@ uses:
 
 * named topics, typed-by-convention payloads, monotonically increasing sequence
   numbers and integer-nanosecond timestamps;
-* ``QoSProfile`` with ``reliability`` (``reliable`` / ``best_effort``),
-  ``durability`` (``volatile`` / ``transient_local``) and ``history`` depth;
+* ``QoSProfile`` with ``reliability`` (``reliable`` / ``best_effort``;
+  metadata only — this in-process bus does not simulate packet loss, so both
+  deliver identically), ``durability`` (``volatile`` / ``transient_local``)
+  and ``history`` depth;
 * late-joining ``transient_local`` subscribers receive the retained messages;
 * pull subscriptions (``take()``) and push callbacks executed by an explicit
   executor (``spin_once`` / ``spin_until_idle``), so callbacks are deterministic
@@ -29,7 +31,9 @@ from typing import Any, Callable
 
 @dataclass(frozen=True)
 class QoSProfile:
-    reliability: str = "reliable"  # "reliable" | "best_effort"
+    # "reliable" | "best_effort": metadata only in this in-process bus (no
+    # packet-loss model; both values have identical delivery behaviour).
+    reliability: str = "reliable"
     durability: str = "volatile"  # "volatile" | "transient_local"
     history: int = 10
 
@@ -232,10 +236,15 @@ class MessageBus:
 
     # --------------------------------------------------------------- executor
     def spin_once(self) -> int:
-        """Execute one pending callback (round-robin over registration order).
+        """Execute one pending callback in subscription registration order.
 
-        Returns 1 if a callback ran, 0 if the bus is idle.  Callbacks that
-        publish new messages are picked up by later spins.
+        Scans subscriptions in the order they were registered and runs the
+        first one with a pending message; earlier subscriptions can starve
+        later ones if they keep receiving messages (no round-robin).  Returns
+        1 if a callback ran, 0 if the bus is idle.  Callbacks that publish new
+        messages are picked up by later spins.  Exceptions from callbacks
+        propagate to the caller; the envelope being delivered has already been
+        removed from the subscription queue.
         """
         for subscription in list(self._order):
             if not subscription.active or subscription.callback is None:
@@ -250,7 +259,11 @@ class MessageBus:
         return 0
 
     def spin_until_idle(self, *, max_steps: int = 100_000) -> int:
-        """Run callbacks until no subscription has pending messages."""
+        """Run callbacks until no subscription has pending messages.
+
+        Callback exceptions propagate immediately.  A callback that publishes
+        to itself in an endless loop stops with RuntimeError at max_steps.
+        """
         steps = 0
         while self.spin_once():
             steps += 1

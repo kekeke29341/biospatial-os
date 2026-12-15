@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Write v0 catalog JSON + regenerate proxy meshes + manifest."""
+"""Write v0 catalog JSON + regenerate proxy meshes + manifest.
+
+WARNING: this generator overwrites the curated catalog files currently
+committed. It is not part of ``scripts/ci.sh``; use ``validate_catalog.py``
+for verification. Regenerating may change files relative to the committed
+catalog.
+"""
 from __future__ import annotations
 
 import json

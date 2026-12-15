@@ -1,0 +1,4 @@
+# PyBullet simulation stack (Linux/WSL/macOS, or Windows with a build toolchain).
+# Native Windows Python 3.12: install pybullet via WSL/Linux or build with MSVC.
+-r requirements.txt
+pybullet>=3.2.6

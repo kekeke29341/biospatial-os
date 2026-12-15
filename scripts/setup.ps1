@@ -33,7 +33,7 @@ if ($py -eq "py -3.13") {
 
 $pip = Join-Path $PWD ".venv\Scripts\python.exe"
 & $pip -m pip install --upgrade pip
-& $pip -m pip install -r requirements.txt
+& $pip -m pip install -r requirements-sim.txt
 
 Write-Host ""
 Write-Host "Done. Activate with:  .\.venv\Scripts\Activate.ps1"

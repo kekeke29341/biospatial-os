@@ -1,4 +1,9 @@
 """Model-cloud sampling tests (biospatial-labware-mesh proxies)."""
+
+import pytest
+
+pytest.importorskip("pybullet")
+
 import numpy as np
 
 from biospatial_os.config import LABWARE

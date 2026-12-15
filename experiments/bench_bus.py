@@ -43,6 +43,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--messages", type=int, default=20_000)
     parser.add_argument("--record-messages", type=int, default=5_000)
+    parser.add_argument("--json", default=None, help="optional path to write the summary as JSON")
     args = parser.parse_args(argv)
 
     # 1. Fan-out: one pose publisher -> TF subscriber + audit counter.
@@ -118,6 +119,12 @@ def main(argv: list[str] | None = None) -> int:
         "replayed": replayed,
     }
     print(json.dumps(summary, indent=2))
+    if args.json:
+        out = Path(args.json)
+        if not out.is_absolute():
+            out = ROOT / out
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

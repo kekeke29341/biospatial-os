@@ -1,6 +1,11 @@
 """Bench consumables must be dynamic (mass>0) and move under impulse."""
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("pybullet")
+
+
 import pybullet as p
 
 from biospatial_os.sim.bench_tools import BENCH_ESSENTIALS

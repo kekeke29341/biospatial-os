@@ -24,9 +24,9 @@
 
 アプリケーション層は直接呼び出しに加えて、インプロセスの Pub/Sub バス（`biospatial_os/bus/`）とストリーム同期（`biospatial_os/streams/`）で接続できます。どちらも ROS 2 の API と概念に対応させてあり、トランスポートを `rclpy` / DDS に差し替えるときの境界になります。
 
-- `MessageBus` はトピックごとの Publisher / Subscription、連番、整数ナノ秒のタイムスタンプ、`QoSProfile(reliability, durability, history)` を持ちます。`transient_local` の購読者は後から参加しても保持された直近メッセージを受け取れます。エグゼキュータは `spin_once` / `spin_until_idle` の単一スレッドで決定的に動きます
+- `MessageBus` はトピックごとの Publisher / Subscription、連番、整数ナノ秒のタイムスタンプ、`QoSProfile(reliability, durability, history)` を持ちます。`durability` と `history` は配信に反映し、`transient_local` の購読者は後から参加しても保持された直近メッセージを受け取れます。`reliability` はメタデータのみでロスは模擬しません。エグゼキュータは `spin_once` / `spin_until_idle` の単一スレッドで、登録順にコールバックを実行します
 - `PosePublisher` は `/perception/labware_poses` に `LabwarePose` を発行し、`TFTreeSubscriber` が `TFTree` を更新します。知覚 → 動作計画の受け渡しをトピック経由にした形です
-- `ApproximateTimeSynchronizer` は非同期な複数ストリーム（カメラ・関節状態・IMU など）から、時刻の広がりが `slop_ns` 以内のタプルを出します。`LatestCache` は制御ループ向けに、全ストリームが揃って鮮度内の最新スナップショットを返します
+- `ApproximateTimeSynchronizer` は非同期な複数ストリーム（カメラ・関節状態・IMU など）から、先頭の時刻の広がりが `slop_ns` 以内なら即出力する貪欲法でタプルを出します（ROS 2 の最小スパン探索ではありません）。`LatestCache` は制御ループ向けに、全ストリームが揃って鮮度内の最新スナップショットを返します
 - `StreamRecorder` / `BusRecorder` は JSONL に収録し、`replay_recording` で同じタイムスタンプのまま再生できます
 - 設計と計測結果は [pubsub-bus.md](pubsub-bus.md)、[multi-sensor-sync.md](multi-sensor-sync.md) にあります
 
@@ -36,7 +36,7 @@
 
 ## VLA（Vision-Language-Action）の参照実装
 
-`biospatial_os/learning/vla.py` は、16 × 16 の卓上 RGB 画像・3 トークンの言語指示（動詞・色・名詞）・手先位置から 4 方向の行動を選ぶ `VLAPolicy` を実装しています。パッチ視覚エンコーダ（平均 RGB パッチ → 共有 MLP）、言語エンコーダ、言語クエリとパッチ特徴の内積による注意、注意重みでパッチ中心座標を加重平均したターゲット位置推定、行動ヘッドで構成します。逆伝播は NumPy で手書きし、テストで数値勾配と照合しています。`experiments/bench_vla.py` は 6 組の（動詞, 色）ペアの専門家デモで学習し、残り 3 組の未見ペア・反事実の色差し替え・言語なし学習・言語除去・空白画像・ランダム行動を比較します（結果は [benchmarks/vla-policy.md](benchmarks/vla-policy.md)）。
+`biospatial_os/learning/vla.py` は、16 × 16 の卓上 RGB 画像・3 トークンの言語指示（動詞・色・名詞）・手先位置から 4 方向の行動を選ぶ `VLAPolicy` を実装しています。このタスクでは正解のターゲットは色トークンだけで決まり、動詞・名詞は distractor です。パッチ視覚エンコーダ（平均 RGB パッチ → 共有 MLP）、言語エンコーダ、言語クエリとパッチ特徴の内積による注意、注意重みでパッチ中心座標を加重平均したターゲット位置推定、行動ヘッドで構成します。逆伝播は NumPy で手書きし、テストで数値勾配と照合しています。`experiments/bench_vla.py` は 6 組の（動詞, 色）ペアの専門家デモで学習し、シーンを学習と分離した評価で、残り 3 組の未見ペア・反事実の色差し替え・動詞・名詞の差し替え・言語なし学習・言語除去（OOD）・空白画像（OOD）・ランダム行動・平坦化 MLP ベースラインを比較します（結果は [benchmarks/vla-policy.md](benchmarks/vla-policy.md)）。
 
 ## バックエンドの差し替え
 
@@ -56,10 +56,10 @@
 `datasets/biospatial-labware/` に、SBS/SLAS の寸法から作ったパラメトリックな器具メッシュ、器具レコード、シーン、JSON Schema、生成・検証スクリプトがあります。`manifest.json` は件数と ID の一覧を持ち、`biospatial_os/labware_dataset/` のローダから `LabwareSpec` に変換してシミュレーションに渡します。
 
 ```bash
-python datasets/biospatial-labware/scripts/build_catalog.py
 python datasets/biospatial-labware/scripts/validate_catalog.py
-python experiments/render_labware_catalog.py
 ```
+
+`build_catalog.py` は初期カタログを生成するスクリプトで、実行すると現在コミットされているキュレーション済みカタログを上書きします（再生成結果が現在のカタログと一致する保証はありません）。通常の検証では `validate_catalog.py` だけを実行してください。
 
 ## テストの方針
 

@@ -6,7 +6,7 @@ Copyright 2026 BioSpatial.
 
 会社の製品、有償サービス、営利目的の業務での利用は、このライセンスでは許されていません。著作権者との**別の商用ライセンス**が必要です。対価と条件はその契約で決めます。自動では課金されません。
 
-公開リポジトリができたら、GitHub issue のタイトルを `Commercial license` にして連絡してください。
+商用ライセンスの相談は、GitHub issue のタイトルを `Commercial license` にして連絡してください。
 
 ---
 
@@ -14,4 +14,4 @@ Research, study, hobby projects, universities, public research organizations, an
 
 Use in a company product, a paid service, or other for-profit work is not covered. That requires a separate commercial license from the copyright holder. Price and terms are agreed in that contract. Nothing is billed automatically.
 
-Once the repository is public, open a GitHub issue titled `Commercial license`.
+For commercial licensing, open a GitHub issue titled `Commercial license`.

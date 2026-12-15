@@ -6,8 +6,21 @@
     "epochs": 30,
     "extra_seeds": [
       1,
-      2
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
     ],
+    "scene_split": {
+      "total_scenes": 3360,
+      "train_scenes": 800,
+      "test_scenes": 200,
+      "disjoint": true
+    },
     "policy": {
       "image_size": 16,
       "patch_size": 4,
@@ -57,114 +70,396 @@
         "move",
         "green"
       ]
-    ]
+    ],
+    "task_note": "target is determined only by the colour token; verb and noun are distractors"
   },
-  "demonstrations": 6204,
-  "test_transitions": 691,
-  "train_seconds": 1.43,
-  "collection_seconds": 0.38,
+  "demonstrations": 6092,
+  "test_transitions": 751,
+  "train_seconds": 1.4,
+  "collection_seconds": 0.37,
   "one_step": {
-    "accuracy_all": 0.955,
-    "accuracy_train_pairs": 0.952,
-    "accuracy_held_out_pairs": 0.963,
-    "attention_localization_accuracy": 1.0
+    "accuracy_all": 0.94,
+    "accuracy_train_pairs": 0.94,
+    "accuracy_held_out_pairs": 0.94,
+    "attention_localization_accuracy": 1.0,
+    "attention_localization_by_colour": {
+      "red": 1.0,
+      "green": 1.0,
+      "blue": 1.0
+    }
   },
   "closed_loop": {
     "train_pairs": {
       "success_rate": 1.0,
-      "mean_steps": 7.1
+      "successes": 100,
+      "episodes": 100,
+      "mean_steps": 7.4
     },
     "held_out_pairs": {
-      "success_rate": 1.0,
-      "mean_steps": 6.7
+      "success_rate": 0.98,
+      "successes": 98,
+      "episodes": 100,
+      "mean_steps": 7.9
     },
     "counterfactual_colour_swap": {
-      "success_rate": 0.99,
-      "mean_steps": 7.3
+      "success_rate": 1.0,
+      "successes": 100,
+      "episodes": 100,
+      "mean_steps": 7.5
+    },
+    "non_colour_tokens_swapped": {
+      "success_rate": 1.0,
+      "successes": 100,
+      "episodes": 100,
+      "mean_steps": 7.6
     }
   },
   "counterfactual_actions": {
     "informative_states": 643,
-    "action_match_rate": 0.986
+    "action_match_rate": 0.988
   },
   "ablations": {
     "language_blind_trained": {
       "train_pairs": {
-        "success_rate": 0.21,
-        "mean_steps": 20.5
+        "success_rate": 0.19,
+        "successes": 19,
+        "episodes": 100,
+        "mean_steps": 20.8
       },
       "held_out_pairs": {
         "success_rate": 0.25,
-        "mean_steps": 19.5
+        "successes": 25,
+        "episodes": 100,
+        "mean_steps": 19.9
       },
       "one_step": {
-        "accuracy_all": 0.441,
-        "accuracy_train_pairs": 0.42,
-        "accuracy_held_out_pairs": 0.497,
-        "attention_localization_accuracy": 0.489
+        "accuracy_all": 0.431,
+        "accuracy_train_pairs": 0.433,
+        "accuracy_held_out_pairs": 0.429,
+        "attention_localization_accuracy": 0.485,
+        "attention_localization_by_colour": {
+          "red": 0.352,
+          "green": 0.313,
+          "blue": 0.743
+        }
       },
-      "train_seconds": 1.36
+      "train_seconds": 1.33
     },
-    "language_removed_at_test": {
+    "language_removed_at_test_ood": {
+      "note": "OOD: the policy was trained with language and receives zero tokens only at test time",
       "held_out_pairs": {
-        "success_rate": 0.05,
-        "mean_steps": 22.9
+        "success_rate": 0.03,
+        "successes": 3,
+        "episodes": 100,
+        "mean_steps": 23.3
       },
       "one_step": {
-        "accuracy_all": 0.313,
-        "accuracy_train_pairs": 0.312,
-        "accuracy_held_out_pairs": 0.314,
-        "attention_localization_accuracy": 0.365
+        "accuracy_all": 0.254,
+        "accuracy_train_pairs": 0.259,
+        "accuracy_held_out_pairs": 0.248,
+        "attention_localization_accuracy": 0.292,
+        "attention_localization_by_colour": {
+          "red": 1.0,
+          "green": 0.0,
+          "blue": 0.0
+        }
       }
     },
-    "blank_image": {
+    "blank_image_ood": {
+      "note": "OOD: the policy was trained on rendered scenes and receives a blank image at test time",
       "held_out_pairs": {
-        "success_rate": 0.05,
-        "mean_steps": 22.9
+        "success_rate": 0.03,
+        "successes": 3,
+        "episodes": 100,
+        "mean_steps": 23.3
       },
       "one_step": {
-        "accuracy_all": 0.301,
-        "accuracy_train_pairs": 0.302,
-        "accuracy_held_out_pairs": 0.298,
-        "attention_localization_accuracy": 0.036
+        "accuracy_all": 0.224,
+        "accuracy_train_pairs": 0.252,
+        "accuracy_held_out_pairs": 0.185,
+        "attention_localization_accuracy": 0.107,
+        "attention_localization_by_colour": {
+          "red": 0.055,
+          "green": 0.06,
+          "blue": 0.189
+        }
       }
     },
     "random_policy": {
       "held_out_pairs": {
-        "success_rate": 0.12,
-        "mean_steps": 22.1
+        "success_rate": 0.1,
+        "successes": 10,
+        "episodes": 100,
+        "mean_steps": 22.4
       }
+    }
+  },
+  "baselines": {
+    "flatten_mlp": {
+      "description": "flattened 16x16x3 image + token one-hot + proprioception -> 64 ReLU -> 4 logits, same training data/epochs",
+      "one_step_accuracy_all": 0.562,
+      "train_pairs": {
+        "success_rate": 0.23,
+        "successes": 23,
+        "episodes": 100,
+        "mean_steps": 20.0
+      },
+      "held_out_pairs": {
+        "success_rate": 0.21,
+        "successes": 21,
+        "episodes": 100,
+        "mean_steps": 20.4
+      },
+      "train_seconds": 1.6
+    }
+  },
+  "seed_summary": {
+    "train_pairs": {
+      "seeds": 10,
+      "episodes": 1000,
+      "successes": 999,
+      "mean_success_rate": 0.999,
+      "min_success_rate": 0.99,
+      "max_success_rate": 1.0,
+      "wilson_95ci": [
+        0.9944,
+        0.9998
+      ]
+    },
+    "held_out_pairs": {
+      "seeds": 10,
+      "episodes": 1000,
+      "successes": 994,
+      "mean_success_rate": 0.994,
+      "min_success_rate": 0.98,
+      "max_success_rate": 1.0,
+      "wilson_95ci": [
+        0.987,
+        0.9972
+      ]
+    },
+    "language_blind_held_out_pairs": {
+      "seeds": 10,
+      "episodes": 1000,
+      "successes": 217,
+      "mean_success_rate": 0.217,
+      "min_success_rate": 0.13,
+      "max_success_rate": 0.27,
+      "wilson_95ci": [
+        0.1926,
+        0.2436
+      ]
     }
   },
   "seed_robustness": [
     {
-      "seed": 1,
+      "seed": 0,
       "train_pairs": {
-        "success_rate": 0.99,
-        "mean_steps": 7.9
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.4
       },
       "held_out_pairs": {
-        "success_rate": 1.0,
-        "mean_steps": 7.5
+        "success_rate": 0.98,
+        "successes": 98,
+        "episodes": 100,
+        "mean_steps": 7.9
       },
       "language_blind_held_out_pairs": {
         "success_rate": 0.25,
-        "mean_steps": 19.4
+        "successes": 25,
+        "episodes": 100,
+        "mean_steps": 19.9
+      }
+    },
+    {
+      "seed": 1,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 6.6
+      },
+      "held_out_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.7
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.17,
+        "successes": 17,
+        "episodes": 100,
+        "mean_steps": 21.2
       }
     },
     {
       "seed": 2,
       "train_pairs": {
         "success_rate": 1.0,
-        "mean_steps": 7.5
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.9
       },
       "held_out_pairs": {
         "success_rate": 1.0,
-        "mean_steps": 7.0
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.3
       },
       "language_blind_held_out_pairs": {
-        "success_rate": 0.05,
-        "mean_steps": 22.9
+        "success_rate": 0.27,
+        "successes": 27,
+        "episodes": 100,
+        "mean_steps": 19.4
+      }
+    },
+    {
+      "seed": 3,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 6.9
+      },
+      "held_out_pairs": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "mean_steps": 7.6
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.17,
+        "successes": 17,
+        "episodes": 100,
+        "mean_steps": 21.0
+      }
+    },
+    {
+      "seed": 4,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 8.0
+      },
+      "held_out_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.5
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.22,
+        "successes": 22,
+        "episodes": 100,
+        "mean_steps": 20.4
+      }
+    },
+    {
+      "seed": 5,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.2
+      },
+      "held_out_pairs": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "mean_steps": 7.6
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.18,
+        "successes": 18,
+        "episodes": 100,
+        "mean_steps": 20.9
+      }
+    },
+    {
+      "seed": 6,
+      "train_pairs": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "mean_steps": 7.2
+      },
+      "held_out_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.3
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.13,
+        "successes": 13,
+        "episodes": 100,
+        "mean_steps": 21.5
+      }
+    },
+    {
+      "seed": 7,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 6.9
+      },
+      "held_out_pairs": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "mean_steps": 7.2
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.27,
+        "successes": 27,
+        "episodes": 100,
+        "mean_steps": 19.4
+      }
+    },
+    {
+      "seed": 8,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 8.4
+      },
+      "held_out_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.3
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.24,
+        "successes": 24,
+        "episodes": 100,
+        "mean_steps": 19.9
+      }
+    },
+    {
+      "seed": 9,
+      "train_pairs": {
+        "success_rate": 1.0,
+        "successes": 100,
+        "episodes": 100,
+        "mean_steps": 7.0
+      },
+      "held_out_pairs": {
+        "success_rate": 0.99,
+        "successes": 99,
+        "episodes": 100,
+        "mean_steps": 7.9
+      },
+      "language_blind_held_out_pairs": {
+        "success_rate": 0.27,
+        "successes": 27,
+        "episodes": 100,
+        "mean_steps": 19.2
       }
     }
   ]

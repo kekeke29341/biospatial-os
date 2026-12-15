@@ -1,6 +1,6 @@
 # ROS 2 interface design contract
 
-> **Status: design contract for a ROS 2 port; `rclpy` / DDS nodes are not implemented.** このリポジトリは in-process の Python 実装で動いています。トピック配信と QoS の相当物は `biospatial_os/bus/`（MessageBus、`PosePublisher`、`TFTreeSubscriber`）、時刻同期の相当物は `biospatial_os/streams/`（`ApproximateTimeSynchronizer`、`LatestCache`）に **in-process 実装とテスト** があり、ここではそれを ROS 2 のトピック・メッセージ・TF・時刻同期へどう移すかを書いています。ROS 2 ランタイムそのものは未実装です。
+> **Status: design contract for a ROS 2 port; `rclpy` / DDS nodes are not implemented.** このリポジトリは in-process の Python 実装で動いています。トピック配信の相当物は `biospatial_os/bus/`（MessageBus、`PosePublisher`、`TFTreeSubscriber`。`durability` と `history` を実装し、`reliability` はメタデータのみ）、時刻同期の相当物は `biospatial_os/streams/`（簡略化した貪欲法の `ApproximateTimeSynchronizer`、`LatestCache`）に **in-process 実装とテスト** があり、ここではそれを ROS 2 のトピック・メッセージ・TF・時刻同期へどう移すかを書いています。ROS 2 ランタイムそのものは未実装です。
 
 ## 1. 現在の契約と ROS 2 の対応
 

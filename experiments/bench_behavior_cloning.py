@@ -82,9 +82,11 @@ def collect_demonstrations(rng: np.random.Generator, n_episodes: int):
     return np.asarray(states), np.asarray(actions), solved / n_episodes
 
 
-def rollout_success(policy, rng: np.random.Generator, n_episodes: int) -> tuple[float, float]:
+def rollout_success(policy, rng: np.random.Generator, n_episodes: int) -> tuple[float, float, float, int]:
+    """Return (success_rate, mean_steps_all, mean_steps_successful, n_success)."""
     successes = 0
     steps_total = 0
+    success_steps_total = 0
     for _ in range(n_episodes):
         target, q = sample_episode_start(rng)
         for step in range(1, MAX_EPISODE_STEPS + 1):
@@ -94,13 +96,18 @@ def rollout_success(policy, rng: np.random.Generator, n_episodes: int) -> tuple[
             if np.linalg.norm(fk(q) - target) <= SUCCESS_RADIUS:
                 successes += 1
                 steps_total += step
+                success_steps_total += step
                 break
         else:
             steps_total += MAX_EPISODE_STEPS
-    return successes / max(n_episodes, 1), steps_total / max(n_episodes, 1)
+    success_rate = successes / max(n_episodes, 1)
+    mean_all = steps_total / max(n_episodes, 1)
+    mean_success = success_steps_total / max(successes, 1)
+    return success_rate, mean_all, mean_success, successes
 
 
-def run(seed: int = 0, train_episodes: int = 240, test_episodes: int = 200) -> dict:
+def run(seed: int = 0, train_episodes: int = 240, test_episodes: int = 200,
+        extra_seeds: tuple[int, ...] = ()) -> dict:
     rng = np.random.default_rng(seed)
     t0 = time.perf_counter()
     states, actions, expert_rate = collect_demonstrations(rng, train_episodes)
@@ -116,15 +123,48 @@ def run(seed: int = 0, train_episodes: int = 240, test_episodes: int = 200) -> d
         pred = model.predict(held_states)
         mse = float(np.mean((pred - held_actions) ** 2))
         eval_rng = np.random.default_rng(seed + 2000)
-        success, mean_steps = rollout_success(model, eval_rng, test_episodes)
+        success, mean_steps_all, mean_steps_success, n_success = rollout_success(
+            model, eval_rng, test_episodes
+        )
         results[name] = {
             "action_mse": round(mse, 6),
             "action_rmse": round(math.sqrt(mse), 5),
             "closed_loop_success": round(success, 3),
-            "closed_loop_mean_steps": round(mean_steps, 1),
+            # mean_steps_all: failed episodes count as MAX_EPISODE_STEPS (40).
+            "mean_steps_all_episodes": round(mean_steps_all, 1),
+            "mean_steps_successful_only": round(mean_steps_success, 1),
+            "successes": int(n_success),
+            "episodes": int(test_episodes),
             "train_seconds": round(train_s, 2),
         }
     results["collection_seconds"] = round(t_collect, 2)
+    if extra_seeds:
+        all_seeds = [seed] + [s for s in extra_seeds if s != seed]
+        rows = [{
+            "seed": seed,
+            "linear_success": results["linear"]["closed_loop_success"],
+            "mlp_success": results["mlp"]["closed_loop_success"],
+        }]
+        for other in all_seeds[1:]:
+            other_result = run(other, train_episodes, test_episodes, extra_seeds=())
+            rows.append({
+                "seed": other,
+                "linear_success": other_result["linear"]["closed_loop_success"],
+                "mlp_success": other_result["mlp"]["closed_loop_success"],
+            })
+        def _agg(key: str) -> dict:
+            values = [row[key] for row in rows]
+            return {
+                "mean": round(float(np.mean(values)), 3),
+                "min": round(float(np.min(values)), 3),
+                "max": round(float(np.max(values)), 3),
+            }
+        results["seed_summary"] = {
+            "seeds": all_seeds,
+            "linear": _agg("linear_success"),
+            "mlp": _agg("mlp_success"),
+            "rows": rows,
+        }
     return results
 
 
@@ -133,9 +173,15 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--train-episodes", type=int, default=240)
     parser.add_argument("--test-episodes", type=int, default=200)
+    parser.add_argument("--extra-seeds", type=int, nargs="*", default=list(range(1, 10)))
     parser.add_argument("--json", default="docs/benchmarks/behavior-cloning.json")
     args = parser.parse_args(argv)
-    result = run(seed=args.seed, train_episodes=args.train_episodes, test_episodes=args.test_episodes)
+    result = run(
+        seed=args.seed,
+        train_episodes=args.train_episodes,
+        test_episodes=args.test_episodes,
+        extra_seeds=tuple(args.extra_seeds),
+    )
     print(json.dumps(result, indent=2))
     if args.json:
         out = Path(args.json)

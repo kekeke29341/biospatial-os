@@ -1,6 +1,11 @@
 """Detachable parts across instrument families: release → independent motion."""
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("pybullet")
+
+
 import pybullet as p
 
 from biospatial_os.sim.lab_room import build_lab_room

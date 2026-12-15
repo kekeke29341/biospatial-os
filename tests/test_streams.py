@@ -139,3 +139,14 @@ def test_recorder_stream_filter(tmp_path):
         assert recorder.record(SensorSample("cam", 1, 1))
         assert not recorder.record(SensorSample("imu", 1, 2))
     assert [s.stream for s in read_recording(path)] == ["cam"]
+
+
+def test_synchronizer_accepts_numpy_integer_timestamps():
+    import numpy as np
+
+    sync = ApproximateTimeSynchronizer(["a", "b"], slop_ns=1_000_000)
+    out = sync.push(SensorSample("a", np.int64(0), "a0"))
+    out += sync.push(SensorSample("b", np.int64(500_000), "b0"))
+    assert len(out) == 1 and out[0][0].data == "a0"
+    with pytest.raises(TypeError):
+        sync.push(SensorSample("a", 1.5, "bad"))

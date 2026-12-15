@@ -1,6 +1,11 @@
 """Bench tools / consumables placement and specialists."""
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("pybullet")
+
+
 from biospatial_os.sim.bench_tools import BENCH_ESSENTIALS, SPECIALISTS
 from biospatial_os.sim.lab_room import _DEFAULT_MAX_PER_ZONE, _load_registry, _select_zone_items
 

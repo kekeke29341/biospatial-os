@@ -53,7 +53,7 @@ python -m biospatial_os.app.run_experiment experiments/protocols/dye_serial_dilu
 | 実機ドライバ | `Sim*` クラスと同じメソッド名で差し替える前提。実装は無い |
 | 搬送と既存スタックの接続 | `SimTransport.move` は所在を書き換えるだけ。`motion.Orchestrator` の把持・設置・検証には繋いでいない。既存デモは遠心機へ置くところまでで、取り出しは未実装 |
 | 分注と MuJoCo セルの接続 | `SimLiquidHandler` は `labrules.pipette` の解析モデル。`PipetteArmStation` の IK とチップ圧入は通していない |
-| 実知覚、SBS 対応グリッパ | 実機導入に向けた残課題（社内ロードマップ）のまま |
+| 実知覚、SBS 対応グリッパ | 実機導入に向けた残課題（非公開ロードマップ）のまま |
 | 自然言語 → 実験プロトコル | JSON を直接書く。LLM パーサは `protocol/` のモーション用のみ |
 | シール、蓋、蒸発、デッドボリューム、液面検知 | モデルに無い |
 | 多チャンネルピペット、1000 µL 超の分割分注 | 無い。範囲外の容量は拒否 |

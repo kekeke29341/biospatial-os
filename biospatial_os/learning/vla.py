@@ -7,6 +7,12 @@ of the instruction (verb, colour, noun) and its own end-effector position, and
 outputs one of four discrete moves.  Demonstrations come from a scripted expert
 that moves toward the named colour.
 
+Task scope: in this reference task the target is determined solely by the
+colour token; the verb and noun tokens are distractors.  The held-out
+(verb, colour) pairs therefore test grounding of the colour token and
+robustness to unseen token combinations, not verb semantics or full
+compositional language understanding.
+
 The policy is a compact multimodal network with an explicit grounding step:
 
 * vision encoder: average-pool RGB patches (4x4 grid), shared 3 -> 16 linear +
@@ -98,8 +104,37 @@ def position_to_patch_index(
     return int(np.argmin(dist))
 
 
-def sample_scene(rng: np.random.Generator) -> dict[str, tuple[float, float]]:
-    """Sample three distinct coloured targets on the 4x4 tabletop grid."""
+def enumerate_scenes() -> list[dict[str, tuple[float, float]]]:
+    """Enumerate all 3,360 ordered placements of three colours on the 4x4 grid."""
+    cells = [(x, y) for x in TARGET_COORDS for y in TARGET_COORDS]
+    scenes: list[dict[str, tuple[float, float]]] = []
+    for red in range(len(cells)):
+        for green in range(len(cells)):
+            if green == red:
+                continue
+            for blue in range(len(cells)):
+                if blue == red or blue == green:
+                    continue
+                scenes.append(
+                    {"red": cells[red], "green": cells[green], "blue": cells[blue]}
+                )
+    return scenes
+
+
+def sample_scene(
+    rng: np.random.Generator,
+    scenes: list[dict[str, tuple[float, float]]] | None = None,
+) -> dict[str, tuple[float, float]]:
+    """Sample three distinct coloured targets on the 4x4 tabletop grid.
+
+    When ``scenes`` is given (for example a held-out scene split), the scene is
+    drawn from that list instead of the full 3,360-scene space.
+    """
+    if scenes is not None:
+        if not scenes:
+            raise ValueError("scenes must be non-empty when provided")
+        base = scenes[int(rng.integers(len(scenes)))]
+        return dict(base)
     cells = [(x, y) for x in TARGET_COORDS for y in TARGET_COORDS]
     chosen = rng.choice(len(cells), size=len(COLOR_NAMES), replace=False)
     return {colour: cells[int(index)] for colour, index in zip(COLOR_NAMES, chosen)}
@@ -179,12 +214,13 @@ def collect_demonstrations(
     seed: int = 0,
     pairs=TRAIN_PAIRS,
     image_size: int = IMAGE_SIZE,
+    scenes: list[dict[str, tuple[float, float]]] | None = None,
 ) -> Demonstration:
     """Roll out the scripted expert and store per-step transitions."""
     rng = np.random.default_rng(seed)
     images, tokens, proprios, actions, targets = [], [], [], [], []
     for _ in range(episodes):
-        positions = sample_scene(rng)
+        positions = sample_scene(rng, scenes)
         instruction, colour = sample_instruction_tokens(rng, pairs=pairs)
         target = positions[colour]
         ee = np.array([rng.uniform(-0.8, 0.8), rng.uniform(-0.8, 0.8)], dtype=np.float64)
@@ -491,13 +527,14 @@ def evaluate_policy(
     seed: int = 2000,
     pairs=HELD_OUT_PAIRS,
     image_size: int = IMAGE_SIZE,
+    scenes: list[dict[str, tuple[float, float]]] | None = None,
 ) -> tuple[float, float]:
     """Closed-loop success rate and mean steps on language-conditioned reaching."""
     rng = np.random.default_rng(seed)
     successes = 0
     steps_total = 0
     for _ in range(episodes):
-        positions = sample_scene(rng)
+        positions = sample_scene(rng, scenes)
         instruction, colour = sample_instruction_tokens(rng, pairs=pairs)
         target = positions[colour]
         ee = np.array([rng.uniform(-0.8, 0.8), rng.uniform(-0.8, 0.8)], dtype=np.float64)

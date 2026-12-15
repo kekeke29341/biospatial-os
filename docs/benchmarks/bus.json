@@ -1,0 +1,15 @@
+{
+  "messages_published": 20000,
+  "subscribers": 2,
+  "publish_only_ms": 20.1,
+  "spin_ms": 10.6,
+  "total_ms": 32.3,
+  "fanout_messages_per_s": 1240113,
+  "us_per_message_delivery": 0.81,
+  "spin_steps": 40000,
+  "recorded_messages": 5000,
+  "record_ms": 34.2,
+  "jsonl_kb": 1451.2,
+  "replay_ms": 26.7,
+  "replayed": 5000
+}

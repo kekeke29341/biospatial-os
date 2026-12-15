@@ -1,0 +1,48 @@
+[
+  {
+    "emitted": 579,
+    "dropped_unsync": 41,
+    "dropped_late": 4,
+    "dropped_overflow": 0,
+    "mean_span_ms": 0.4985,
+    "max_span_ms": 1.4135,
+    "scenario": "balanced_30hz",
+    "streams": {
+      "cam": 30.0,
+      "joint": 30.0,
+      "force": 30.0
+    },
+    "samples": 1782,
+    "replayed_emitted": 579,
+    "deterministic_replay": true,
+    "throughput_samples_per_s": 874687,
+    "record_ms": 5.42,
+    "replay_ms": 19.76,
+    "jsonl_kb": 207.3,
+    "latest_cache_complete_rate": 0.974,
+    "latest_cache_stale": 23
+  },
+  {
+    "emitted": 581,
+    "dropped_unsync": 4737,
+    "dropped_late": 2,
+    "dropped_overflow": 45,
+    "mean_span_ms": 3.1336,
+    "max_span_ms": 4.9992,
+    "scenario": "multi_rate",
+    "streams": {
+      "cam": 30.0,
+      "joint": 100.0,
+      "imu": 200.0
+    },
+    "samples": 6535,
+    "replayed_emitted": 581,
+    "deterministic_replay": true,
+    "throughput_samples_per_s": 628589,
+    "record_ms": 18.48,
+    "replay_ms": 30.51,
+    "jsonl_kb": 760.5,
+    "latest_cache_complete_rate": 0.932,
+    "latest_cache_stale": 65
+  }
+]

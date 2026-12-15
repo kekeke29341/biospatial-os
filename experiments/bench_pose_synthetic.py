@@ -53,7 +53,8 @@ def _simulate_observation(rng: np.random.Generator, spec, model_points: np.ndarr
     # Dense surface sample of the object in its own frame.
     dense = sample_model_points(spec, n=3000, rng=rng)
     local_z = dense[:, 2]
-    # Top-down visibility: top face plus the upper 30 % of the side walls.
+    # Top-down visibility: top face plus the upper 15 % of total height
+    # (the top 30 % of the half-height, local_z >= 0.7 * half_height).
     visible = local_z >= (spec.size[2] / 2.0) * 0.7
     pts_local = dense[visible]
     world = (R_true @ pts_local.T).T + t_true
@@ -97,8 +98,19 @@ def _summarize(rows: list[dict]) -> dict:
         for row in rows
     ])
     out["success_xy5mm_z2mm_yaw5deg"] = float(ok.mean())
+    out["success_wilson_95ci"] = _wilson_ci(int(ok.sum()), len(rows))
     out["trials"] = len(rows)
     return out
+
+
+def _wilson_ci(successes: int, n: int, z: float = 1.959963984540054) -> list[float]:
+    if n <= 0:
+        return [0.0, 0.0]
+    p = successes / n
+    denom = 1.0 + z * z / n
+    centre = (p + z * z / (2.0 * n)) / denom
+    half = z * math.sqrt(p * (1.0 - p) / n + z * z / (4.0 * n * n)) / denom
+    return [round(max(0.0, centre - half), 4), round(min(1.0, centre + half), 4)]
 
 
 def run(trials: int = 40, seed: int = 0) -> dict:
@@ -111,7 +123,7 @@ def run(trials: int = 40, seed: int = 0) -> dict:
     conditions: dict[str, dict] = {}
     t0 = time.perf_counter()
     for name, max_occlusion in (("unoccluded", 0.0), ("occluded_0_30pct", 0.30)):
-        rows = {"centroid": [], "pca": [], "model_icp": []}
+        rows = {"centroid": [], "pca": [], "pca_height_corrected": [], "model_icp": []}
         for _ in range(trials):
             raw, R_true, t_true = _simulate_observation(
                 rng, spec, model_points, max_occlusion=max_occlusion
@@ -125,9 +137,15 @@ def run(trials: int = 40, seed: int = 0) -> dict:
             pca_pose = pca_estimator.estimate(
                 points, label="plate", key="well_plate", model_points=model_points
             )
-            rows["pca"].append(
-                _metrics(np.array(pca_pose.rotation_matrix), np.array(pca_pose.translation), R_true, t_true)
-            )
+            pca_R = np.array(pca_pose.rotation_matrix)
+            pca_t = np.array(pca_pose.translation)
+            rows["pca"].append(_metrics(pca_R, pca_t, R_true, t_true))
+            # Same PCA pose, but shift the surface centroid down by half the
+            # catalog thickness (height known in advance; no ICP, no learned
+            # height).  This isolates the Z-reference error from yaw/XY.
+            corrected_t = pca_t.copy()
+            corrected_t[2] -= spec.size[2] / 2.0
+            rows["pca_height_corrected"].append(_metrics(pca_R, corrected_t, R_true, t_true))
             icp_pose = icp_estimator.estimate(
                 points, label="plate", key="well_plate", model_points=model_points
             )
@@ -154,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     result = run(trials=args.trials, seed=args.seed)
     print(f"{'condition':18s} {'method':10s} {'xy_med':>7s} {'xy_p90':>7s} {'z_med':>6s} {'z_p90':>6s} {'yaw_med':>8s} {'yaw_p90':>8s} {'success':>8s}")
     for condition, data in result["conditions"].items():
-        for method in ("centroid", "pca", "model_icp"):
+        for method in ("centroid", "pca", "pca_height_corrected", "model_icp"):
             m = data["methods"][method]
             print(
                 f"{condition:18s} {method:10s} {m['xy_error_mm']['median']:7.2f} {m['xy_error_mm']['p90']:7.2f} "

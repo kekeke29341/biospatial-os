@@ -1,5 +1,6 @@
-# BioSpatial OS — MVP dependencies (Python 3.13 recommended; see scripts/setup.sh)
-pybullet>=3.2.6
+# BioSpatial OS - CPU / non-PyBullet dependencies (Python 3.10+; verified on 3.12).
+# PyBullet (simulation tests/demo) is in requirements-sim.txt because native
+# Windows Python 3.12 may not have a prebuilt wheel and needs WSL/Linux or MSVC.
 numpy>=1.26
 imageio>=2.34
 imageio-ffmpeg>=0.4.9

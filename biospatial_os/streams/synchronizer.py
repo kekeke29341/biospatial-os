@@ -8,9 +8,13 @@ need no ROS 2 runtime:
   tuples whose timestamps lie within ``slop_ns`` of each other.  The policy is
   a greedy head-scan: while every stream has a queued sample, if the spread of
   the oldest samples exceeds the slop, drop the lagging stream's oldest sample
-  and count it; otherwise emit the tuple.  This mirrors the behaviour of
-  ``message_filters.ApproximateTimeSynchronizer`` for constant-rate streams
-  with bounded jitter.
+  and count it; otherwise emit the tuple.  This is a simplified greedy
+  algorithm, not the minimal-span look-ahead search of
+  ``message_filters.ApproximateTimeSynchronizer``: for example it emits as
+  soon as the current heads are within slop instead of checking whether a
+  later combination has a smaller span.  Behaviour on constant-rate streams
+  with bounded jitter is tested deterministically, but equality with ROS 2's
+  policy is not claimed.
 * ``LatestCache`` — for control loops that want "the freshest complete
   snapshot" rather than every tuple: returns the latest sample of each stream
   only when all are present and no older than ``max_age_ns``.
@@ -21,6 +25,7 @@ exact and deterministic.
 """
 from __future__ import annotations
 
+import numbers
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Sequence
@@ -120,8 +125,8 @@ class ApproximateTimeSynchronizer:
         """Add one sample; return zero or more synchronized tuples."""
         if sample.stream not in self._queues:
             raise KeyError(f"unknown stream {sample.stream!r}")
-        if isinstance(sample.stamp_ns, bool) or not isinstance(sample.stamp_ns, int):
-            raise TypeError("stamp_ns must be an int number of nanoseconds")
+        if isinstance(sample.stamp_ns, bool) or not isinstance(sample.stamp_ns, numbers.Integral):
+            raise TypeError("stamp_ns must be an integer number of nanoseconds")
         if not self._enqueue(sample):
             return []
         return self._drain()

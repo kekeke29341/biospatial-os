@@ -1,6 +1,6 @@
 # Engineering findings — 2026-09-05 overnight hardening
 
-> **公開版について:** 社内のベンチマーク生ログ（`docs/benchmarks/`）と一部の内部メモは公開版に含めていません。文中の `docs/benchmarks/...`、`docs/roadmap-90d.md`、`docs/pipette-fidelity.md` は内部記録への参照です。
+> **公開版について:** 非公開のベンチマーク生ログ（`docs/benchmarks/2026-*`）と一部の内部メモは公開版に含めていません。文中の `docs/benchmarks/2026-*`、`docs/roadmap-90d.md`、`docs/pipette-fidelity.md` は非公開記録への参照で、公開版には存在しません。§10 の 2026-09 の数値（2,080 エピソード等）は公開版だけでは再現できません。§14 の WP0 再測（n=200）は med XY 4.54 mm・成功率 1.000 で、§10 の 1.9 mm とは条件が異なります。§13 の C2 数値は INVALID のままです。
 
 Every failure below was found by measurement against simulation ground truth,
 fixed at the root, and regression-guarded by the benchmark

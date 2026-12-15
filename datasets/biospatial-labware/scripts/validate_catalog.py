@@ -57,7 +57,7 @@ def validate() -> list[str]:
     # manifest consistency
     man_path = ROOT / "manifest.json"
     if not man_path.exists():
-        errors.append("manifest.json missing — run build_catalog.py")
+        errors.append("manifest.json missing - run build_catalog.py")
     else:
         man = json.loads(man_path.read_text(encoding="utf-8"))
         for section, folder in (
@@ -79,7 +79,7 @@ def main() -> int:
         for e in errs:
             print(" -", e)
         return 1
-    print("OK — catalog validates")
+    print("OK - catalog validates")
     return 0
 
 

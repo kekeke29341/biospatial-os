@@ -159,3 +159,22 @@ def test_bus_recorder_and_replay_roundtrip(tmp_path):
     assert replay_recording(path, bus2) == 2
     bus2.spin_until_idle()
     assert got == [("plate", 100), ("rack", 200)]
+
+
+def test_replay_recording_delivers_all_messages_with_default_callback_qos(tmp_path):
+    from biospatial_os.interfaces.messages import LabwarePose
+
+    path = tmp_path / "many.jsonl"
+    bus = MessageBus()
+    pub = bus.create_publisher("t")
+    with BusRecorder(path, bus, ["t"]) as recorder:
+        for i in range(50):
+            pub.publish({"i": i}, stamp_ns=i)
+            if (i + 1) % 10 == 0:
+                bus.spin_until_idle()
+    assert recorder.count == 50
+    bus2 = MessageBus()
+    got = []
+    bus2.subscribe("t", lambda env: got.append(env.payload["i"]))
+    assert replay_recording(path, bus2) == 50
+    assert got == list(range(50))

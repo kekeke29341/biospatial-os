@@ -13,14 +13,14 @@
 | [findings.md](findings.md) | 知覚・把持の失敗を計測して直した記録 |
 | [pubsub-bus.md](pubsub-bus.md) | インプロセス Pub/Sub バス（QoS、TF ブリッジ、収録・再生）の設計と計測 |
 | [multi-sensor-sync.md](multi-sensor-sync.md) | 複数センサーの時刻同期・最新スナップショット・JSONL 収録の設計と計測 |
-| [benchmarks/pose-synthetic.md](benchmarks/pose-synthetic.md) | 合成点群での 6DoF 姿勢推定（PCA vs モデル ICP、遮蔽の影響） |
+| [benchmarks/pose-synthetic.md](benchmarks/pose-synthetic.md) | 合成点群での 6DoF 姿勢推定（PCA・高さ補正 PCA・モデル ICP、遮蔽の影響） |
 | [benchmarks/behavior-cloning.md](benchmarks/behavior-cloning.md) | 模倣学習の比較（線形 vs MLP、1 ステップ誤差と閉ループ成功率） |
 | [benchmarks/vla-policy.md](benchmarks/vla-policy.md) | VLA 参照実装（画像＋言語指示→行動、注意による位置推定、反事実とアブレーション） |
 
 ## 公開版について
 
-このリポジトリは個人研究リポジトリの公開サブセットです。社内の過去のベンチマーク生ログや実験計画・調査メモ（`docs/wetlab/` など）、一部の作業メモや社内スクリプトは含めていません。技術文書中のそれらの古いパスは内部記録への参照です。
+このリポジトリは個人研究リポジトリの公開サブセットです。非公開の過去ベンチマーク生ログや実験計画・調査メモ（`docs/wetlab/` など）、一部の作業メモや非公開スクリプトは含めていません。技術文書中に残る `docs/benchmarks/2026-*`、`docs/prior-research/`、`docs/wetlab/`、`docs/roadmap-90d.md`、`docs/pipette-fidelity.md` などのパスは非公開記録への参照で、公開版には存在しません。
 
-一方、この公開版で新たに実装した機能のベンチマーク（`docs/benchmarks/pose-synthetic.*`、`behavior-cloning.*`、`vla-policy.*`）は、誰でもコマンドで再現できる小さい成果物として同梱しています。
+一方、この公開版で新たに実装した機能のベンチマーク（`docs/benchmarks/pose-synthetic.*`、`behavior-cloning.*`、`vla-policy.*`、`bus.json`、`stream-sync.json`）は、誰でもコマンドで再現できる小さい成果物として同梱しています。`docs/benchmarks/2026-*` などの古いパスは非公開記録への参照で、公開版には含まれていません。
 
 `datasets/biospatial-labware/references/`（Wikimedia Commons の参照写真）と、その収集スクリプトも公開版には含めていません。カタログのジオメトリはすべて公開寸法から生成した自作のパラメトリックメッシュです。

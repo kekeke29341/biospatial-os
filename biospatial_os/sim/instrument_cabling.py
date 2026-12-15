@@ -133,6 +133,9 @@ def dress_instrument_cabling(
     for kind in kinds:
         _internal_harness(ctx, room_bodies, prefix, kind=kind)
     if chassis is not None:
-        for k in set(room_bodies) - before:
-            p.setCollisionFilterPair(chassis, room_bodies[k], -1, -1, 0)
+        # Iterate in insertion order instead of set difference order: str
+        # hashes are salted per process (PYTHONHASHSEED).
+        for k in room_bodies:
+            if k not in before:
+                p.setCollisionFilterPair(chassis, room_bodies[k], -1, -1, 0)
     return {"family": fam, "harness": list(kinds), "power": always_power and ctx.sz > 0.12}

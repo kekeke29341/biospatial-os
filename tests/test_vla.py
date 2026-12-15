@@ -64,30 +64,34 @@ def test_instruction_tokens_and_compositional_split():
 def test_vla_gradients_match_finite_differences():
     rng = np.random.default_rng(3)
     demo = collect_demonstrations(12, seed=3)
-    policy = VLAPolicy(patch_dim=8, embed_dim=4, hidden_dim=10, epochs=1, seed=1)
-    policy.params_ = policy._init_params(np.random.default_rng(1))
     images = demo.images[:4]
     tokens = demo.tokens[:4]
     proprio = demo.proprio[:4]
     actions = demo.actions[:4]
-    loss, grads = policy.loss_and_grads(images, tokens, proprio, actions)
-    assert np.isfinite(loss)
-    worst = 0.0
     eps = 1e-5
-    for key, param in policy.params_.items():
-        flat = param.reshape(-1)
-        grad_flat = grads[key].reshape(-1)
-        assert grad_flat.shape == flat.shape
-        for index in rng.choice(len(flat), size=min(3, len(flat)), replace=False):
-            original = flat[index]
-            flat[index] = original + eps
-            loss_plus, _ = policy.loss_and_grads(images, tokens, proprio, actions)
-            flat[index] = original - eps
-            loss_minus, _ = policy.loss_and_grads(images, tokens, proprio, actions)
-            flat[index] = original
-            numeric = (loss_plus - loss_minus) / (2.0 * eps)
-            worst = max(worst, abs(numeric - grad_flat[index]))
-    assert worst < 1e-3
+    for weight_decay in (0.0, 1e-3):
+        policy = VLAPolicy(
+            patch_dim=8, embed_dim=4, hidden_dim=10, epochs=1, seed=1,
+            weight_decay=weight_decay,
+        )
+        policy.params_ = policy._init_params(np.random.default_rng(1))
+        loss, grads = policy.loss_and_grads(images, tokens, proprio, actions)
+        assert np.isfinite(loss)
+        worst = 0.0
+        for key, param in policy.params_.items():
+            flat = param.reshape(-1)
+            grad_flat = grads[key].reshape(-1)
+            assert grad_flat.shape == flat.shape
+            for index in rng.choice(len(flat), size=min(5, len(flat)), replace=False):
+                original = flat[index]
+                flat[index] = original + eps
+                loss_plus, _ = policy.loss_and_grads(images, tokens, proprio, actions)
+                flat[index] = original - eps
+                loss_minus, _ = policy.loss_and_grads(images, tokens, proprio, actions)
+                flat[index] = original
+                numeric = (loss_plus - loss_minus) / (2.0 * eps)
+                worst = max(worst, abs(numeric - grad_flat[index]))
+        assert worst < 1e-3, (weight_decay, worst)
 
 
 def test_vla_policy_trains_grounds_language_and_roundtrips(tmp_path):
@@ -99,6 +103,10 @@ def test_vla_policy_trains_grounds_language_and_roundtrips(tmp_path):
     assert result["closed_loop"]["counterfactual_colour_swap"]["success_rate"] >= 0.85
     assert result["one_step"]["attention_localization_accuracy"] >= 0.9
     assert result["ablations"]["language_blind_trained"]["held_out_pairs"]["success_rate"] <= 0.5
+    assert (
+        result["baselines"]["flatten_mlp"]["held_out_pairs"]["success_rate"]
+        < result["closed_loop"]["held_out_pairs"]["success_rate"]
+    )
 
     demo = collect_demonstrations(20, seed=5)
     policy = VLAPolicy(epochs=2, seed=0).fit(demo)

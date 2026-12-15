@@ -1,6 +1,16 @@
 """Objects-100 gate unit smoke (no GUI)."""
 from __future__ import annotations
 
+import pytest
+
+pytest.importorskip("pybullet")
+
+from pathlib import Path
+_IDS = Path(__file__).resolve().parents[1] / "docs" / "benchmarks" / "2026-11-13" / "objects100" / "ids.json"
+if not _IDS.exists():
+    pytest.skip("objects100 ids.json is not included in the public subset", allow_module_level=True)
+
+
 from biospatial_os.sim.accurate_lab_objects import load_object100_ids, load_spec, SPECIALISTS
 
 
